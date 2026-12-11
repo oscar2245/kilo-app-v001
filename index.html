@@ -890,7 +890,7 @@ function viewToday(){
     <div class="card hero">
       <span class="tag">${L.id} — ${L.ar}${L.free?' · مجاني':''}</span>
       <h2>${done ? 'تمرين النهاردة خلص' : 'تمرين النهاردة'}</h2>
-      <p class="meta">${ar(plan.length)} تمارين · ≈${ar(mins)} دقايق · ${ar(plan.reduce((a,p)=>a+p.sets,0))} مجموعات</p>
+      <p class="meta">${ar(plan.length)} تمارين · حوالي ${ar(mins)} دقايق · ${ar(plan.reduce((a,p)=>a+p.sets,0))} مجموعات</p>
       <div class="ring-wrap"><div class="ring">${ringSVG(pct)}<div class="c">
         <div class="big num">${done?'١٠٠':'٠'}<span style="font-size:22px">٪</span></div><div class="cap">${done?'تم':'جاهز'}</div></div></div></div>
       <button class="btn" data-act="start">${startLabel}</button>
@@ -962,7 +962,7 @@ function viewProgress(){
     <div class="stats" style="grid-template-columns:repeat(3,1fr)">
       <div class="stat"><div class="v num">${ar(t.sessions)}</div><div class="kk">جلسة</div></div>
       <div class="stat"><div class="v num">${ar(t.mins)}</div><div class="kk">دقيقة</div></div>
-      <div class="stat"><div class="v num">≈${ar(t.kcal)}</div><div class="kk">كالوري</div></div>
+      <div class="stat"><div class="v num"><span class="num">≈${ar(t.kcal)}</span></div><div class="kk">كالوري</div></div>
     </div>
 
     <div class="card" style="margin-top:12px">
@@ -1206,7 +1206,7 @@ function paintTick(){
     r.setAttribute('stroke-dashoffset', (c * (1 - pct)).toFixed(1));
   }
   const rem = $('#pRemain');
-  if(rem) rem.textContent = 'باقي ≈' + ar(Math.max(1, Math.round((totalRemaining())/60))) + ' دقيقة';
+  if(rem) rem.textContent = 'باقي حوالي ' + ar(Math.max(1, Math.round((totalRemaining())/60))) + ' دقايق';
 }
 
 function totalRemaining(){
@@ -1279,7 +1279,7 @@ function renderPlayer(){
   const pct = Math.min(100, (doneSets / Math.max(1,totalSets)) * 100);
   const head = `<div class="pbar"><i style="width:${pct}%"></i></div>
     <div class="phead"><span>${esc((LEVELMAP[P.level]||{}).id || '')} · ${ar(P.idx+1)}/${ar(P.plan.length)}</span>
-    <span id="pRemain">باقي ≈${ar(Math.max(1, Math.round(totalRemaining()/60)))} دقيقة</span>
+    <span id="pRemain">باقي حوالي ${ar(Math.max(1, Math.round(totalRemaining()/60)))} دقايق</span>
     <button data-act="quit" style="color:var(--m);font-size:12px">خروج</button></div>`;
 
   let main = '';
@@ -1314,7 +1314,7 @@ function renderPlayer(){
       <p class="small muted">${esc(P.set === 0 ? 'التمرين الجاي على طول.' : 'خد نفسك، وكمّل.')}</p>
       <div class="pnext"><div><div class="kk">الجاي</div><div class="v">${esc(nx?nx.title:'ملخص الجلسة')}</div></div>
         <span class="badge">${esc(nx?nx.sub:'آخر تمرين')}</span></div>
-      <div class="pctrl"><button class="btn" data-act="rest-add">زيد الوقت +١٠</button></div>
+      <div class="pctrl"><button class="btn" data-act="rest-add">زيد الوقت ١٠ ثانية</button></div>
       <div class="mini"><button data-act="rest-skip">تخطى</button></div>`;
   }
   const el = $('#player');
