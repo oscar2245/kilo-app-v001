@@ -1,0 +1,1630 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KILO v0.0.1 — تمارين بيت</title>
+<meta name="description" content="كيلو v0.0.1: تمارين بيت بوزن الجسم. ١٠ دقايق في اليوم، مستويين مجاناً، وكوينز وستريك.">
+<meta name="theme-color" content="#08090B">
+<meta property="og:title" content="KILO v0.0.1 — تمارين بيت">
+<meta property="og:description" content="تمرين واحد في اليوم. مستويين مجاناً F1 وF2.">
+<meta property="og:type" content="website">
+<link rel="icon" href="https://oscar2245.github.io/kilo-body-os-site/kilo-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Sans+Arabic:wght@400;500&family=Inter:wght@500&display=swap" rel="stylesheet">
+<style>
+/* KILO v0.0.1 — tokens and components, aligned with the existing KILO site identity */
+:root{
+  --k:#08090B; --r:#E61623; --g:#D9A441; --c:#24262A; --c2:#2E3137;
+  --m:#A3A3A6; --l:rgba(255,255,255,.1); --green:#5FBF95;
+  --kf:'Noto Kufi Arabic',system-ui,sans-serif; --sa:'Noto Sans Arabic',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{background:var(--k);scroll-behavior:smooth}
+body{
+  background:var(--k); color:#fff; font:400 15px/1.7 var(--sa); direction:rtl;
+  padding-top:env(safe-area-inset-top,0px);
+  -webkit-font-smoothing:antialiased; min-height:100vh;
+}
+button{font-family:var(--kf); font-size:inherit; color:inherit; background:none; border:0; cursor:pointer}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{font-family:var(--kf); font-weight:700; line-height:1.35}
+:focus-visible{outline:2px solid #fff; outline-offset:3px}
+.num{font-variant-numeric:tabular-nums}
+small{font:500 11px Inter,sans-serif; color:var(--m)}
+
+#app{max-width:560px; margin:0 auto; min-height:100vh; padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+@media(min-width:900px){ #app{max-width:680px; padding-bottom:24px} }
+
+/* topbar */
+.topbar{display:flex; align-items:center; gap:12px; padding:14px 18px 8px; position:sticky; top:0; z-index:20;
+  background:rgba(8,9,11,.86); backdrop-filter:blur(12px); border-bottom:1px solid var(--l)}
+.topbar img.lg{height:22px; width:auto; display:block}
+.topbar .sp{flex:1}
+.pill{display:inline-flex; align-items:center; gap:6px; background:var(--c); border:1px solid var(--l);
+  border-radius:99px; padding:5px 12px; font:500 12px var(--kf)}
+.pill b{color:var(--g); font-family:var(--kf)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--g)}
+
+.screen{padding:14px 18px 18px; animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* cards */
+.card{background:var(--c); border:1px solid var(--l); border-radius:18px; padding:18px}
+.card+.card{margin-top:12px}
+.card.flat{background:var(--c2)}
+.row{display:flex; align-items:center; gap:12px}
+.between{justify-content:space-between}
+.muted{color:var(--m)}
+.tiny{font-size:12px}
+.small{font-size:13px}
+.label{font:500 12px var(--kf); color:var(--m)}
+.grow{flex:1}
+.center{text-align:center}
+hr{border:0;border-top:1px solid var(--l);margin:14px 0}
+.wrap{display:flex;gap:8px;flex-wrap:wrap}
+
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;
+  border-radius:12px;background:var(--r);color:#fff;font:500 17px var(--kf);transition:filter .15s,transform .08s}
+.btn:active{transform:scale(.988)}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;border:1px solid var(--l);color:#fff}
+.btn.line{background:transparent;border:1px solid var(--r);color:#fff}
+.btn.gold{background:var(--g);color:#1a1405}
+.btn.sm{min-height:44px;font-size:14px;border-radius:10px;width:auto;padding:0 16px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn-row{display:flex;gap:10px}
+.btn-row>*{flex:1}
+
+/* onboarding */
+.onb{max-width:560px;margin:0 auto;padding:22px 20px 26px;min-height:100vh;display:flex;flex-direction:column}
+.onb .bars{display:flex;gap:6px;margin-bottom:24px}
+.onb .bars i{flex:1;height:3px;border-radius:99px;background:var(--c2)}
+.onb .bars i.on{background:var(--r)}
+.onb h1{font-size:25px;margin-bottom:6px}
+.onb .sub{color:var(--m);font-size:14px;margin-bottom:20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:right;width:100%;background:var(--c);
+  border:1px solid var(--l);border-radius:14px;padding:15px 16px;min-height:60px}
+.opt .t{font:500 15px var(--kf)}
+.opt .d{font-size:12px;color:var(--m);font-family:var(--sa)}
+.opt.on{border-color:var(--r);background:rgba(230,22,35,.14)}
+.opt .tick{width:20px;height:20px;border-radius:50%;border:1px solid var(--l);margin-inline-start:auto;
+  display:grid;place-items:center;font-size:11px;color:#fff;flex:none}
+.opt.on .tick{background:var(--r);border-color:var(--r)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.day{padding:12px 0;border-radius:12px;border:1px solid var(--l);background:var(--c);text-align:center;font:500 12px var(--kf)}
+.day.on{background:rgba(230,22,35,.18);border-color:var(--r)}
+.onb .foot{margin-top:auto;padding-top:22px}
+
+/* splash */
+.splash{position:fixed;inset:0;background:var(--k);display:grid;place-items:center;z-index:100}
+.splash img{height:52px;width:auto;margin:0 auto 14px;display:block}
+.splash p{color:var(--m);font:500 11px Inter,sans-serif;letter-spacing:2px;text-align:center}
+
+/* today */
+.hero{position:relative;overflow:hidden}
+.hero .tag{display:inline-block;font:500 11px var(--kf);color:var(--r);background:rgba(230,22,35,.12);
+  border:1px solid rgba(230,22,35,.3);padding:4px 10px;border-radius:99px;margin-bottom:10px}
+.hero h2{font-size:23px}
+.hero .meta{color:var(--m);font-size:13px;margin-top:4px}
+.ring-wrap{display:flex;justify-content:center;margin:18px 0 12px}
+.ring{position:relative;width:176px;height:176px}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .c .big{font:700 30px var(--kf);line-height:1}
+.ring .c .cap{font-size:11px;color:var(--m);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.stat{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:11px 6px;text-align:center}
+.stat .v{font:700 15px var(--kf)}
+.stat .kk{font-size:11px;color:var(--m);margin-top:2px}
+.stat button{font-size:11px;color:var(--r);font-family:var(--kf);margin-top:2px}
+
+/* level dots */
+.dots{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-top:12px}
+.dot{aspect-ratio:1;border-radius:12px;border:1px solid var(--l);background:var(--c2);
+  display:grid;place-items:center;font:700 12px var(--kf);color:var(--m);position:relative;cursor:pointer}
+.dot.free{border-color:rgba(95,191,149,.4);color:var(--green)}
+.dot.done{background:rgba(95,191,149,.16);border-color:var(--green);color:var(--green)}
+.dot.cur{border-color:var(--r);color:#fff;background:rgba(230,22,35,.16)}
+.dot .lk{position:absolute;top:4px;inset-inline-start:6px;font-size:9px;color:var(--m)}
+
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:8px;height:104px;margin-top:14px}
+.chart .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;text-align:center}
+.chart .bar i{display:block;background:var(--c2);border-radius:5px;min-height:4px;border:1px solid var(--l)}
+.chart .bar i.on{background:var(--r);border-color:transparent}
+.chart .bar span{font-size:10px;color:var(--m)}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.cal .h{font-size:10px;color:var(--m);text-align:center;font-family:var(--kf)}
+.cal .c{aspect-ratio:1;border-radius:9px;display:grid;place-items:center;font-size:11px;
+  background:var(--c2);border:1px solid var(--l)}
+.cal .c.done{background:rgba(95,191,149,.16);border-color:var(--green);color:var(--green)}
+.cal .c.miss{background:rgba(230,22,35,.12);border-color:rgba(230,22,35,.4);color:#fff}
+.cal .c.frozen{background:rgba(217,164,65,.16);border-color:var(--g);color:var(--g)}
+.cal .c.empty{background:transparent;border-color:transparent}
+
+/* player */
+.player{position:fixed;inset:0;background:var(--k);z-index:60;display:flex;flex-direction:column;
+  padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(16px + env(safe-area-inset-bottom,0px));overflow:auto}
+.player .pbar{height:4px;background:var(--c2);border-radius:99px;overflow:hidden;flex:none}
+.player .pbar i{display:block;height:100%;background:var(--r);border-radius:99px;transition:width .3s}
+.player .phead{display:flex;align-items:center;justify-content:space-between;margin:12px 0 4px;font-size:12px;color:var(--m);flex:none}
+.player .pmain{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.player h2{font-size:28px}
+.player .en{color:var(--m);font-size:12px;letter-spacing:.4px;direction:ltr;margin-top:2px}
+.big-ring{position:relative;width:min(230px,62vw);aspect-ratio:1;margin:14px auto 6px}
+.big-ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.big-ring .t{font:800 52px var(--kf);line-height:1;font-variant-numeric:tabular-nums}
+.big-ring .cap{font-size:12px;color:var(--m);margin-top:6px}
+.pips{display:flex;gap:7px;justify-content:center;margin:10px 0 2px}
+.pip{width:24px;height:5px;border-radius:99px;background:var(--c2)}
+.pip.on{background:var(--r)}
+.pnext{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:12px 15px;margin:12px 0;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:420px}
+.pnext .kk{font-size:11px;color:var(--m)}
+.pnext .v{font:500 14px var(--kf)}
+.mini{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.mini button{font:500 12px var(--kf);color:var(--m);padding:9px 14px;border-radius:10px;border:1px solid var(--l);background:var(--c)}
+.mini button:hover{color:#fff}
+
+/* sheet + toast */
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:80;display:flex;align-items:flex-end;animation:fade .16s}
+.sheet{width:100%;max-width:560px;margin:0 auto;background:var(--c);border:1px solid var(--l);
+  border-radius:20px 20px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));animation:up .2s ease}
+@keyframes up{from{transform:translateY(28px)}to{transform:none}}
+.sheet h3{font-size:18px;margin-bottom:6px}
+.sheet p{color:var(--m);font-size:14px;margin-bottom:16px}
+.toast{position:fixed;bottom:calc(104px + env(safe-area-inset-bottom,0px));inset-inline:0;display:flex;
+  justify-content:center;z-index:90;pointer-events:none}
+.toast div{background:var(--c2);border:1px solid var(--l);padding:10px 18px;border-radius:99px;font:500 13px var(--kf);animation:fade .2s}
+
+/* tabs */
+.tabs{position:fixed;bottom:0;inset-inline:0;z-index:40;display:flex;justify-content:center;
+  padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,#08090B 60%,rgba(8,9,11,0))}
+.tabs .in{display:flex;width:100%;max-width:520px;background:rgba(36,38,42,.94);border:1px solid var(--l);
+  border-radius:16px;padding:5px;backdrop-filter:blur(10px)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border-radius:12px;
+  font:500 11px var(--kf);color:var(--m)}
+.tab.on{color:#fff;background:rgba(255,255,255,.08)}
+.tab .ic{font-size:15px;line-height:1}
+@media(min-width:900px){ .tabs{position:sticky;bottom:0;padding-bottom:12px} #app{padding-bottom:0} }
+
+/* misc */
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--l)}
+.li:last-child{border-bottom:0}
+.sw2{width:44px;height:26px;border-radius:99px;background:var(--c2);border:1px solid var(--l);position:relative;flex:none}
+.sw2:after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:20px;height:20px;border-radius:50%;background:var(--m);transition:.15s}
+.sw2.on{background:rgba(230,22,35,.3);border-color:var(--r)}
+.sw2.on:after{background:var(--r);inset-inline-start:20px}
+.badge{font:500 10px var(--kf);padding:3px 8px;border-radius:99px;background:var(--c2);border:1px solid var(--l);color:var(--m)}
+.badge.g{color:var(--green);border-color:rgba(95,191,149,.4)}
+.badge.r{color:var(--r);border-color:rgba(230,22,35,.4)}
+.badge.y{color:var(--g);border-color:rgba(217,164,65,.4)}
+.avatar-stage{width:170px;height:200px;margin:6px auto 0}
+.avatar-stage svg{width:100%;height:100%}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const LOGO = "https://oscar2245.github.io/kilo-body-os-site/kilo-logo.svg";
+/* KILO v0.0.1 — exercise library (56), levels, sessions, shop, copy */
+const EX = [
+  /* ---------- push_h (10) ---------- */
+  {id:'push_wall', ar:'دفع على الحيطة', en:'Wall Push-Up', fam:'push_h', mode:'reps', reps:12, sets:2, met:3.5,
+   mus:['صدر','كتف','ترايسبس'], br:'شهيق وإنت نازل، زفير وإنت طالع.',
+   mis:['المرفقين طالعين للجنب','الوسط مايل لتحت','الكعبين بعيدين عن الحيطة'],
+   tier:'free', group:'F1'},
+  {id:'push_incline_high', ar:'دفع عالي', en:'High Incline Push-Up', fam:'push_h', mode:'reps', reps:12, sets:2, met:3.8,
+   mus:['صدر','كتف','ترايسبس'], br:'شهيق وإنت نازل، زفير وإنت طالع.',
+   mis:['الكتف مرفوع ناحية الودن','الجسم مش على خط واحد','الحركة سريعة من غير تحكم'],
+   tier:'paid', level:1},
+  {id:'push_incline_low', ar:'دفع على المكتب', en:'Low Incline Push-Up (Desk)', fam:'push_h', mode:'reps', reps:10, sets:2, met:4.2,
+   mus:['صدر','كتف','ترايسبس'], br:'شهيق وإنت نازل، زفير وإنت طالع.',
+   mis:['الوسط مايل لتحت','المرفق مفتوح ٩٠ درجة','الرقبة مشدودة'],
+   tier:'free', group:'F2'},
+  {id:'push_knee', ar:'دفع على الركب', en:'Knee Push-Up', fam:'push_h', mode:'reps', reps:10, sets:3, met:4.0,
+   mus:['صدر','ترايسبس'], br:'نفس واحد لكل تكرار، من غير حبس.',
+   mis:['الوسط مايل لتحت','الجسم مش مستقيم من الكتف للركبة','الراس بينزل قبل الصدر'],
+   tier:'paid', level:1},
+  {id:'push_full', ar:'دفع كامل', en:'Full Push-Up', fam:'push_h', mode:'reps', reps:10, sets:3, met:4.8,
+   mus:['صدر','ترايسبس','بطن'], br:'شهيق وإنت نازل، زفير وإنت طالع.',
+   mis:['الوسط مايل لتحت','المدى قصير','المرفقين برّا زيادة'],
+   tier:'paid', level:3},
+  {id:'push_tempo', ar:'دفع بطيء', en:'Tempo Push-Up', fam:'push_h', mode:'reps', reps:8, sets:3, met:5.0, tempo:true,
+   mus:['صدر','ترايسبس','بطن'], br:'زفير في الطلوع البطيء، شهيق في النزول.',
+   mis:['النزول سريع','الوسط بيلف','الكتف بيتقدّم قبل الإيد'],
+   tier:'paid', level:6},
+  {id:'push_feet_up', ar:'دفع والرجلين مرفوعة', en:'Feet-Elevated Push-Up', fam:'push_h', mode:'reps', reps:8, sets:3, met:5.5,
+   mus:['صدر','كتف','ترايسبس'], br:'شهيق وإنت نازل، زفير وإنت طالع.',
+   mis:['الوسط مايل لتحت','الرجلين بتقع','الرقبة بتحمل الوزن'],
+   tier:'paid', level:4},
+  {id:'push_diamond', ar:'دفع بالمثلث', en:'Diamond Push-Up', fam:'push_h', mode:'reps', reps:8, sets:3, met:5.2,
+   mus:['ترايسبس','صدر','كتف'], br:'شهيق وإنت نازل، زفير وإنت طالع.',
+   mis:['الإيدين بعيدين عن بعض','المرفقين طالعين للجنب','الوسط مايل لتحت'],
+   tier:'paid', level:6},
+  {id:'push_archer', ar:'دفع آرشر', en:'Archer Push-Up', fam:'push_h', mode:'reps', reps:5, sets:3, met:5.8,
+   mus:['صدر','ترايسبس','كتف'], br:'نفس ثابت، من غير حبس.',
+   mis:['الذراع المفرودة بتتقوّس','الجسم بيلف','المدى قصير'],
+   tier:'paid', level:5},
+  {id:'push_one_arm', ar:'دفع بذراع واحدة', en:'One-Arm Push-Up', fam:'push_h', mode:'reps', reps:4, sets:3, met:6.5,
+   mus:['صدر','ترايسبس','بطن','كتف'], br:'شهيق وإنت نازل، زفير وإنت طالع.',
+   mis:['الجسم بيلف مع الذراع','الرجلين متباعدين زيادة','الكتف بيتقدّم قبل الإيد'],
+   tier:'paid', level:9},
+
+  /* ---------- push_v (4) ---------- */
+  {id:'pike_knee', ar:'بايك على الركب', en:'Kneeling Pike Push', fam:'push_v', mode:'reps', reps:10, sets:3, met:4.6,
+   mus:['كتف','ترايسبس'], br:'شهيق وإنت نازل، زفير وإنت طالع.',
+   mis:['الوسط مقوّس','الراس بينزل قبل الإيد','المدى قصير'],
+   tier:'paid', level:5},
+  {id:'pike_floor', ar:'بايك على الأرض', en:'Pike Push-Up', fam:'push_v', mode:'reps', reps:8, sets:3, met:5.2,
+   mus:['كتف','ترايسبس','بطن'], br:'شهيق وإنت نازل، زفير وإنت طالع.',
+   mis:['الوسط مقوّس','الكعبين مش على الأرض','المرفقين برّا زيادة'],
+   tier:'paid', level:7},
+  {id:'pike_elevated', ar:'بايك مرفوع', en:'Elevated Pike Push-Up', fam:'push_v', mode:'reps', reps:6, sets:3, met:5.6,
+   mus:['كتف','ترايسبس'], br:'شهيق وإنت نازل، زفير وإنت طالع.',
+   mis:['الوسط مقوّس','الجسم مش ثابت','المدى قصير'],
+   tier:'paid', level:8},
+  {id:'pike_hold', ar:'ثبات البايك', en:'Pike Hold', fam:'push_v', mode:'hold', hold:20, sets:3, met:3.5,
+   mus:['كتف','بطن'], br:'نفس هادي ومستمر.',
+   mis:['الوسط مقوّس','الرقبة مشدودة','الكعبين مش على الأرض'],
+   tier:'paid', level:9},
+
+  /* ---------- pull (7) ---------- */
+  {id:'row_door', ar:'سحب على الباب', en:'Doorway Row', fam:'pull', mode:'reps', reps:12, sets:2, met:3.8,
+   mus:['ظهر','بايسبس'], br:'زفير وإنت بتسحب، شهيق وإنت بترجع.',
+   mis:['الجسم بعيد عن الباب','الكتف مرفوع','السحب بالإيد بس من غير ظهر'],
+   tier:'free', group:'F2'},
+  {id:'row_towel', ar:'سحب بالفوطة', en:'Towel Row', fam:'pull', mode:'reps', reps:10, sets:3, met:4.2,
+   mus:['ظهر','بايسبس','قبضة'], br:'زفير وإنت بتسحب، شهيق وإنت بترجع.',
+   mis:['الوسط مايل لتحت','السحب سريع','المرفق بعيد عن الجسم'],
+   tier:'paid', level:2},
+  {id:'row_table_high', ar:'سحب على الترابيزة — قبضة عالية', en:'Table Row, High Grip', fam:'pull', mode:'reps', reps:10, sets:3, met:4.0,
+   mus:['ظهر','بايسبس'], br:'زفير وإنت بتسحب، شهيق وإنت بترجع.',
+   mis:['الجسم مش على خط واحد','الكتف مرفوع ناحية الودن','السحب بالدراع بس'],
+   tier:'paid', level:1},
+  {id:'row_table_low', ar:'سحب على الترابيزة — قبضة واطية', en:'Table Row, Low Grip', fam:'pull', mode:'reps', reps:8, sets:3, met:4.6,
+   mus:['ظهر','بايسبس','بطن'], br:'زفير وإنت بتسحب، شهيق وإنت بترجع.',
+   mis:['الوسط مايل لتحت','الجسم بيلف','المدى قصير'],
+   tier:'paid', level:3},
+  {id:'row_feet_up', ar:'سحب والرجلين مرفوعة', en:'Feet-Elevated Row', fam:'pull', mode:'reps', reps:6, sets:3, met:5.2,
+   mus:['ظهر','بايسبس','بطن'], br:'زفير وإنت بتسحب، شهيق وإنت بترجع.',
+   mis:['الوسط مايل لتحت','الكعبين مش ثابتين','السحب بالدراع بس'],
+   tier:'paid', level:4},
+  {id:'raise_y', ar:'رفع Y على البطن', en:'Prone Y-Raise', fam:'pull', mode:'reps', reps:10, sets:3, met:3.2,
+   mus:['ظهر','كتف خلفي'], br:'زفير وإنت بترفع، شهيق وإنت بتنزل.',
+   mis:['الراس مرفوعة لفوق','الحركة سريعة','الكتف بيتقدّم'],
+   tier:'paid', level:6},
+  {id:'raise_t', ar:'رفع T على البطن', en:'Prone T-Raise', fam:'pull', mode:'reps', reps:10, sets:3, met:3.2,
+   mus:['ظهر','كتف خلفي'], br:'زفير وإنت بترفع، شهيق وإنت بتنزل.',
+   mis:['الوسط مقوّس','المرفق مفتوح','الحركة بنطر'],
+   tier:'paid', level:6},
+
+  /* ---------- squat (10) ---------- */
+  {id:'squat_chair', ar:'قعدة على الكرسي', en:'Chair Squat', fam:'squat', mode:'reps', reps:12, sets:2, met:4.0,
+   mus:['رجل','مؤخرة','فخذ'], br:'زفير وإنت طالع، شهيق وإنت نازل.',
+   mis:['الركبة جوه زيادة','الظهر مقوّس','الوقوف من غير تحكم'],
+   tier:'free', group:'F1'},
+  {id:'squat_full', ar:'سكوات كامل', en:'Bodyweight Squat', fam:'squat', mode:'reps', reps:12, sets:3, met:5.0,
+   mus:['رجل','مؤخرة','فخذ'], br:'زفير وإنت طالع، شهيق وإنت نازل.',
+   mis:['الركبة جوه','الكعبين بيفتحوا','الوسط مايل لقدام'],
+   tier:'paid', level:1},
+  {id:'squat_deep', ar:'سكوات غويط', en:'Deep Squat', fam:'squat', mode:'reps', reps:10, sets:3, met:5.4,
+   mus:['رجل','مؤخرة','فخذ'], br:'نفس كامل في كل تكرار.',
+   mis:['الظهر مقوّس تحت','الكعبين بيفتحوا','الثبات مش موجود في الآخر'],
+   tier:'paid', level:6},
+  {id:'squat_sumo', ar:'سكوات سومو', en:'Sumo Squat', fam:'squat', mode:'reps', reps:10, sets:3, met:4.8,
+   mus:['فخذ داخلي','مؤخرة'], br:'زفير وإنت طالع، شهيق وإنت نازل.',
+   mis:['الركبة جوه','الوسط مايل لقدام','الرجلين قريبين'],
+   tier:'paid', level:3},
+  {id:'split_static', ar:'سبليت ثابت', en:'Static Split Squat', fam:'squat', mode:'reps', reps:10, sets:2, met:4.2,
+   mus:['رجل','مؤخرة'], br:'زفير وإنت طالع، شهيق وإنت نازل.',
+   mis:['الرجل الأمامية بعيدة','الوسط مايل لقدام','الركبة الخلفية بتحمل الوزن'],
+   tier:'free', group:'F2'},
+  {id:'lunge_reverse', ar:'لانج لورا', en:'Reverse Lunge', fam:'squat', mode:'reps', reps:8, sets:3, met:5.2,
+   mus:['رجل','مؤخرة','توازن'], br:'زفير وإنت طالع، شهيق وإنت نازل.',
+   mis:['الركبة الأمامية جوه','الوسط مايل','الخطوة قصيرة'],
+   tier:'paid', level:3},
+  {id:'split_bulgarian', ar:'سبليت بلغاري', en:'Bulgarian Split Squat', fam:'squat', mode:'reps', reps:8, sets:3, met:5.8,
+   mus:['رجل','مؤخرة','فخذ'], br:'زفير وإنت طالع، شهيق وإنت نازل.',
+   mis:['الكرسي بعيد','الركبة جوه','الوسط مايل لقدام'],
+   tier:'paid', level:4},
+  {id:'squat_shrimp', ar:'سكوات الجمبري', en:'Shrimp Squat', fam:'squat', mode:'reps', reps:5, sets:3, met:6.0,
+   mus:['فخذ','مؤخرة','توازن'], br:'نفس ثابت، من غير حبس.',
+   mis:['الركبة بتحك الأرض','الوسط مايل لقدام','الرجل الخلفية مش ماسكة'],
+   tier:'paid', level:5},
+  {id:'pistol_assisted', ar:'بستول بمساعدة', en:'Assisted Pistol Squat', fam:'squat', mode:'reps', reps:5, sets:3, met:5.8,
+   mus:['فخذ','مؤخرة','توازن'], br:'زفير وإنت طالع، شهيق وإنت نازل.',
+   mis:['الرجل المفرودة بتلمس الأرض','الوسط مايل لقدام','الكعب بيرتفع'],
+   tier:'paid', level:7},
+  {id:'pistol', ar:'بستول', en:'Pistol Squat', fam:'squat', mode:'reps', reps:4, sets:3, met:6.4,
+   mus:['فخذ','مؤخرة','توازن'], br:'زفير وإنت طالع، شهيق وإنت نازل.',
+   mis:['الكعب بيرتفع','الوسط مايل لقدام','الرجل المفرودة بتنزل بسرعة'],
+   tier:'paid', level:9},
+
+  /* ---------- hinge (5) ---------- */
+  {id:'bridge_glute', ar:'جسر المؤخرة', en:'Glute Bridge', fam:'hinge', mode:'reps', reps:12, sets:2, met:3.6,
+   mus:['مؤخرة','فخذ خلفي'], br:'زفير وإنت بترفع، شهيق وإنت بتنزل.',
+   mis:['الوسط مقوّس','الرفع من الظهر مش من المؤخرة','المدى قصير'],
+   tier:'free', group:'F1'},
+  {id:'bridge_single', ar:'جسر برجل واحدة', en:'Single-Leg Glute Bridge', fam:'hinge', mode:'reps', reps:8, sets:3, met:4.2,
+   mus:['مؤخرة','فخذ خلفي','بطن'], br:'زفير وإنت بترفع، شهيق وإنت بتنزل.',
+   mis:['الحوض مايل','الوسط مقوّس','الرفع سريع'],
+   tier:'paid', level:1},
+  {id:'bridge_elevated', ar:'جسر مرفوع', en:'Elevated Glute Bridge', fam:'hinge', mode:'reps', reps:10, sets:3, met:4.4,
+   mus:['مؤخرة','فخذ خلفي'], br:'زفير وإنت بترفع، شهيق وإنت بتنزل.',
+   mis:['الوسط مقوّس','الرجلين بعيدين','المدى قصير'],
+   tier:'paid', level:2},
+  {id:'good_morning', ar:'جود مورنينج', en:'Bodyweight Good Morning', fam:'hinge', mode:'reps', reps:10, sets:3, met:3.8,
+   mus:['فخذ خلفي','ظهر','مؤخرة'], br:'شهيق وإنت نازل، زفير وإنت طالع.',
+   mis:['الظهر مقوّس','الركبة مقفولة زيادة','المدى قصير'],
+   tier:'paid', level:5},
+  {id:'rdl_single', ar:'رفعة رومانية برجل واحدة', en:'Single-Leg Deadlift', fam:'hinge', mode:'reps', reps:8, sets:3, met:4.4,
+   mus:['فخذ خلفي','مؤخرة','توازن'], br:'شهيق وإنت نازل، زفير وإنت طالع.',
+   mis:['الحوض بيلف','الظهر مقوّس','الرجل المرفوعة عالية'],
+   tier:'paid', level:5},
+
+  /* ---------- core (10) ---------- */
+  {id:'dead_bug', ar:'الحشرة الميتة', en:'Dead Bug', fam:'core', mode:'reps', reps:10, sets:2, met:3.2,
+   mus:['بطن','وسط'], br:'زفير وإنت بتفرد، شهيق وإنت بترجع.',
+   mis:['الوسط مرفوع عن الأرض','الحركة سريعة','الرقبة مشدودة'],
+   tier:'free', group:'F1'},
+  {id:'plank_incline', ar:'بلانك مائل', en:'Incline Plank', fam:'core', mode:'hold', hold:20, sets:2, met:3.2,
+   mus:['بطن','كتف'], br:'نفس هادي، من غير حبس.',
+   mis:['الوسط مايل لتحت','الرقبة مشدودة','الحوض عالي'],
+   tier:'free', group:'F2'},
+  {id:'plank', ar:'بلانك', en:'Forearm Plank', fam:'core', mode:'hold', hold:30, sets:3, met:3.6,
+   mus:['بطن','وسط','كتف'], br:'نفس هادي ومستمر.',
+   mis:['الوسط مايل لتحت','الحوض عالي','الرقبة مشدودة'],
+   tier:'paid', level:1},
+  {id:'plank_long', ar:'بلانك طويل', en:'Long-Lever Plank', fam:'core', mode:'hold', hold:30, sets:3, met:4.0,
+   mus:['بطن','وسط'], br:'نفس هادي، من غير حبس.',
+   mis:['الحوض بينزل','المرفقين بعيدين','الراس بينزل'],
+   tier:'paid', level:3},
+  {id:'side_plank_knee', ar:'بلانك جانبي على الركب', en:'Knee Side Plank', fam:'core', mode:'hold', hold:20, sets:3, met:3.4,
+   mus:['جنب','وسط'], br:'نفس هادي ومستمر.',
+   mis:['الحوض بينزل','الكتف مش فوق المرفق','الجسم بيلف'],
+   tier:'paid', level:2},
+  {id:'side_plank', ar:'بلانك جانبي', en:'Full Side Plank', fam:'core', mode:'hold', hold:25, sets:3, met:3.8,
+   mus:['جنب','وسط'], br:'نفس هادي ومستمر.',
+   mis:['الحوض بينزل','الرقبة مشدودة','الرجلين مش على خط واحد'],
+   tier:'paid', level:4},
+  {id:'hollow_tuck', ar:'هولو مضموم', en:'Tuck Hollow Hold', fam:'core', mode:'hold', hold:20, sets:3, met:3.6,
+   mus:['بطن'], br:'نفس قصير ومنتظم.',
+   mis:['الوسط مرفوع','الرقبة مشدودة','الرجلين بترتاح'],
+   tier:'paid', level:5},
+  {id:'hollow', ar:'هولو', en:'Hollow Body Hold', fam:'core', mode:'hold', hold:25, sets:3, met:4.2,
+   mus:['بطن','وسط'], br:'نفس قصير ومنتظم.',
+   mis:['الوسط مرفوع','الرجلين عاليين','الراس مرفوع'],
+   tier:'paid', level:6},
+  {id:'leg_raise', ar:'رفع الرجلين', en:'Lying Leg Raise', fam:'core', mode:'reps', reps:10, sets:3, met:3.8,
+   mus:['بطن','وسط'], br:'زفير وإنت بترفع، شهيق وإنت بتنزل.',
+   mis:['الوسط مرفوع','الرجلين بينزلوا بسرعة','الرقبة مشدودة'],
+   tier:'paid', level:3},
+  {id:'bicycle', ar:'عجلة', en:'Bicycle Crunch', fam:'core', mode:'reps', reps:12, sets:3, met:4.0,
+   mus:['بطن','جنب'], br:'زفير مع كل لفة.',
+   mis:['السحب بالرقبة','الحركة سريعة','الوسط مش بيلف'],
+   tier:'paid', level:6},
+
+  /* ---------- cardio (6) ---------- */
+  {id:'march', ar:'مشي في المكان', en:'Marching in Place', fam:'cardio', mode:'time', hold:40, sets:2, met:4.0,
+   mus:['قلب','رجل'], br:'نفس منتظم، تقدر تتكلم.',
+   mis:['الرجلين قريبين من الأرض','الكتف مشدود','الحركة بدون إيقاع'],
+   tier:'free', group:'F2'},
+  {id:'step_jack', ar:'ستب جاك', en:'Step Jack', fam:'cardio', mode:'time', hold:40, sets:3, met:5.5, noise:false,
+   mus:['قلب','رجل','كتف'], br:'نفس منتظم من غير حبس.',
+   mis:['الركبة جوه','الدراعين مش بيوصلوا','الحركة سريعة من غير إيقاع'],
+   tier:'paid', level:2},
+  {id:'jump_jack', ar:'جامب جاك', en:'Jumping Jack', fam:'cardio', mode:'time', hold:40, sets:3, met:7.0, jump:true, noise:true,
+   mus:['قلب','رجل','كتف'], br:'نفس منتظم من غير حبس.',
+   mis:['الركبة جوه','الهبوط على الكعب','الدراعين نص الطريق'],
+   tier:'paid', level:7},
+  {id:'high_knees', ar:'رفع الركب', en:'High Knees', fam:'cardio', mode:'time', hold:30, sets:3, met:8.0, jump:true, noise:true,
+   mus:['قلب','رجل','بطن'], br:'نفس سريع بس منتظم.',
+   mis:['الركب مش عالية','الوسط مايل لورا','الهبوط تقيل'],
+   tier:'paid', level:6},
+  {id:'mountain', ar:'ماونتن كلايمبر', en:'Mountain Climber', fam:'cardio', mode:'time', hold:30, sets:3, met:7.0,
+   mus:['قلب','بطن','كتف'], br:'نفس منتظم، من غير حبس.',
+   mis:['الحوض عالي','الكتف بيتقدّم','الرجلين بترجع لورا'],
+   tier:'paid', level:4},
+  {id:'burpee_step', ar:'بيربي بالخطوة', en:'Step-Out Burpee', fam:'cardio', mode:'reps', reps:8, sets:3, met:7.5,
+   mus:['قلب','كل الجسم'], br:'زفير وإنت طالع، نفس منتظم.',
+   mis:['الوسط مايل لتحت','الخطوة عريضة زيادة','الوقوف من غير تحكم'],
+   tier:'paid', level:5},
+
+  /* ---------- mobility (4) ---------- */
+  {id:'cat_cow', ar:'قطة وبقرة', en:'Cat-Cow', fam:'mobility', mode:'reps', reps:8, sets:1, met:2.5,
+   mus:['ظهر','وسط'], br:'شهيق مع التقويس، زفير مع التكوير.',
+   mis:['الحركة من الرقبة بس','النفس محبوس','المدى قصير'],
+   tier:'free', group:'F1'},
+  {id:'hip_flexor', ar:'شد عضلة الحوض', en:'Kneeling Hip Flexor Stretch', fam:'mobility', mode:'hold', hold:30, sets:1, met:2.5,
+   mus:['حوض','فخذ'], br:'نفس هادي، من غير حبس.',
+   mis:['الحوض مايل لقدام','الوسط مقوّس','الركبة بعيدة عن الأرض'],
+   tier:'paid', level:1},
+  {id:'chest_stretch', ar:'شد الصدر على الباب', en:'Doorway Chest Stretch', fam:'mobility', mode:'hold', hold:30, sets:1, met:2.5,
+   mus:['صدر','كتف'], br:'نفس هادي، من غير حبس.',
+   mis:['الكتف مرفوع','المدى كبير أوي','الوسط مقوّس'],
+   tier:'paid', level:2},
+  {id:'calf_stretch', ar:'شد السمانة على الحيطة', en:'Wall Calf Stretch', fam:'mobility', mode:'hold', hold:30, sets:1, met:2.5,
+   mus:['سمانة','كعب'], br:'نفس هادي، من غير حبس.',
+   mis:['الكعب مرفوع','الرجل مش مستقيمة','المدى سريع'],
+   tier:'paid', level:3}
+];
+
+/* easier / harder chains: order within each family */
+(function linkChains(){
+  const byFam = {};
+  EX.forEach(e => (byFam[e.fam] = byFam[e.fam] || []).push(e));
+  Object.values(byFam).forEach(list => {
+    list.forEach((e,i) => {
+      e.easier = i > 0 ? list[i-1].id : null;
+      e.harder = i < list.length-1 ? list[i+1].id : null;
+    });
+  });
+})();
+
+const EXMAP = Object.fromEntries(EX.map(e => [e.id, e]));
+
+/* ---------- levels ---------- */
+const LEVELS = [
+  {id:'F1', n:1, ar:'البداية', free:true, ex:['squat_chair','push_wall','bridge_glute','dead_bug','cat_cow'],
+   sets:2, reps:10, hold:20, perWeek:2,
+   sessions:[
+     ['cat_cow','squat_chair','push_wall','bridge_glute','dead_bug'],
+     ['cat_cow','push_wall','squat_chair','dead_bug','bridge_glute'],
+     ['cat_cow','bridge_glute','squat_chair','push_wall','dead_bug'],
+     ['cat_cow','squat_chair','push_wall','bridge_glute','dead_bug']
+   ]},
+  {id:'F2', n:2, ar:'التثبيت', free:true, ex:['push_incline_low','row_door','split_static','plank_incline','march'],
+   sets:2, reps:10, hold:20, perWeek:2,
+   sessions:[
+     ['march','push_incline_low','row_door','split_static','plank_incline'],
+     ['march','row_door','push_incline_low','plank_incline','split_static'],
+     ['march','split_static','push_incline_low','row_door','plank_incline'],
+     ['march','push_incline_low','row_door','split_static','plank_incline']
+   ]},
+  {id:'L1', n:3, ar:'التأسيس', ex:['squat_full','push_knee','row_table_high','bridge_single','plank','cat_cow'], sets:3, perWeek:3},
+  {id:'L2', n:4, ar:'الثبات', ex:['squat_full','push_incline_low','row_towel','bridge_elevated','side_plank_knee','step_jack'], sets:3, perWeek:3},
+  {id:'L3', n:5, ar:'القوة الأولى', ex:['push_full','lunge_reverse','row_table_low','leg_raise','plank_long','march'], sets:3, perWeek:3},
+  {id:'L4', n:6, ar:'الحمل', ex:['push_feet_up','split_bulgarian','row_feet_up','bridge_elevated','side_plank','mountain'], sets:3, perWeek:3},
+  {id:'L5', n:7, ar:'التوازن', ex:['push_archer','squat_shrimp','rdl_single','hollow_tuck','side_plank','burpee_step'], sets:3, perWeek:3},
+  {id:'L6', n:8, ar:'الكثافة', ex:['push_diamond','squat_deep','raise_y','bicycle','hollow','high_knees'], sets:3, perWeek:3},
+  {id:'L7', n:9, ar:'الشدة', ex:['pike_floor','pistol_assisted','row_feet_up','hollow','side_plank','jump_jack'], sets:3, perWeek:3},
+  {id:'L8', n:10, ar:'التحمل', ex:['push_archer','squat_shrimp','pike_elevated','plank_long','leg_raise','mountain'], sets:3, perWeek:3},
+  {id:'L9', n:11, ar:'الاحتراف', ex:['push_one_arm','pistol','pike_hold','hollow','plank_long','burpee_step'], sets:3, perWeek:3},
+  {id:'L10', n:12, ar:'الإتقان', ex:['push_one_arm','pistol','pike_elevated','bicycle','burpee_step'], sets:3, perWeek:3}
+];
+
+const LEVELMAP = Object.fromEntries(LEVELS.map(l => [l.id, l]));
+
+/* session plan for a level: 4 fixed sessions for free levels, A/B alternation for paid */
+function sessionPlan(levelId, index){
+  const L = LEVELMAP[levelId];
+  const ids = L.sessions ? L.sessions[index % L.sessions.length] : (function(){
+    const a = L.ex.slice(), half = Math.ceil(a.length/2);
+    return (index % 2 === 0) ? a : a.slice(half).concat(a.slice(0, half));
+  })();
+  return ids.filter(id => EXMAP[id]).map(id => {
+    const e = EXMAP[id];
+    const sets = e.sets ? Math.max(e.sets, L.sets || 2) : (L.sets || 2);
+    return {
+      id,
+      sets: e.fam === 'mobility' ? 1 : (L.free ? (L.sets||2) : (e.sets||3)),
+      reps: e.mode === 'reps' ? (e.reps || L.reps || 10) : 0,
+      hold: (e.mode === 'hold' || e.mode === 'time') ? (L.free ? (L.hold || 20) : (e.hold || 30)) : 0,
+      mode: e.mode
+    };
+  });
+}
+
+/* ---------- shop (spend coins) ---------- */
+const SHOP = [
+  {id:'fit_tee', cat:'لبس', ar:'تيشيرت كيلو', price:150},
+  {id:'fit_hoodie', cat:'لبس', ar:'هودي أسود', price:250},
+  {id:'fit_red', cat:'لبس', ar:'تيشيرت أحمر', price:400},
+  {id:'hair_color', cat:'لون', ar:'لون شعر نحاسي', price:100},
+  {id:'acc_watch', cat:'إكسسوار', ar:'ساعة', price:200},
+  {id:'acc_cap', cat:'إكسسوار', ar:'كاب أحمر', price:450},
+  {id:'decor_ring', cat:'ديكور', ar:'إطار بروفايل', price:120},
+  {id:'freeze', cat:'ستريك', ar:'تجميد يوم', price:300}
+];
+
+/* ---------- copy ---------- */
+const COPY = {
+  lines: [
+    '١٠ دقايق وخلصنا.',
+    'الجاي أصعب شوية، بس إنت جاهز.',
+    'فاتك يوم، مش خسرت حاجة.',
+    'قفّ هنا لو في ألم.',
+    'التمرين النهاردة مش هياخد منك كتير.'
+  ],
+  pain: 'قفّ هنا لو في ألم.'
+};
+
+
+/* KILO v0.0.1 — state, storage, calc, coins */
+const KEY = 'kilo.v001';
+const AR_D = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const ar = n => String(n).replace(/\d/g, d => AR_D[+d]);
+const pad = n => String(n).padStart(2,'0');
+const dstr = (d=new Date()) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today = () => dstr();
+const parseD = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const daysBetween = (a,b) => Math.round((parseD(b) - parseD(a)) / 86400000);
+const addDays = (s,n) => { const d = parseD(s); d.setDate(d.getDate()+n); return dstr(d); };
+const DAYNAMES = ['الأحد','الاتنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const DAYSHORT = ['ح','ن','ث','ر','خ','ج','س'];
+
+const COINS = { session:20, extra_session:5, quality:5, water_cup:2, weigh_in:15, streak_7:50, streak_30:200 };
+const CAPS = { dailyActivity:60, monthlyTotal:800 };
+
+const DEFAULT_STATE = {
+  v: 1,
+  onboarding: false,
+  profile: { name:'', goal:'habit', level:'beginner', days:[0,2,4] },
+  coins: 0,
+  ledger: [],
+  stage: 'F1',
+  sessionsInStage: 0,
+  passed: {},          // {F1:true,...}
+  streak: 0,
+  bestStreak: 0,
+  lastDone: null,      // YYYY-MM-DD of last completed session
+  freezes: 0,
+  freezeLog: [],       // ['YYYY-MM']
+  history: [],         // [{ts, date, level, plannedWork, doneWork, completion, kcal, seconds, coins, substituted}]
+  days: {},            // date -> {sessions, coins, water, done}
+  weights: [],
+  lastWeighIn: null,
+  inv: [],
+  equipped: { outfit:'fit_tee' },
+  settings: { sounds:true, remind:false, noJump:false },
+  pain: false,
+  active: null,
+  lastLevel: 'F1'
+};
+
+let S = load();
+
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return structuredClone(DEFAULT_STATE);
+    const s = JSON.parse(raw);
+    return Object.assign(structuredClone(DEFAULT_STATE), s);
+  }catch(e){ return structuredClone(DEFAULT_STATE); }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+}
+function resetAll(){
+  S = structuredClone(DEFAULT_STATE);
+  save();
+}
+
+/* ---------- day helpers ---------- */
+function dayRec(date = today()){
+  if(!S.days[date]) S.days[date] = { sessions:0, coins:0, water:0, done:false };
+  return S.days[date];
+}
+function todayDone(){ return !!S.days[today()] && S.days[today()].done; }
+function isTrainingDay(date = today()){
+  const dow = parseD(date).getDay();
+  return (S.profile.days || []).includes(dow);
+}
+
+/* ---------- coins ---------- */
+function monthTotal(){
+  const m = today().slice(0,7);
+  return S.ledger.filter(e => (e.date||'').slice(0,7) === m).reduce((a,e)=> a + Math.max(0,e.delta), 0);
+}
+function awardCoins(reason, amount, ref){
+  const d = dayRec();
+  const dailyUsed = S.days[today()].coins || 0;
+  const activity = reason !== 'streak_7' && reason !== 'streak_30';
+  let amt = amount;
+  if(activity){
+    const left = Math.max(0, CAPS.dailyActivity - dailyUsed);
+    const mleft = Math.max(0, CAPS.monthlyTotal - monthTotal());
+    amt = Math.min(amt, left, mleft);
+  }
+  if(amt <= 0) return 0;
+  S.coins += amt;
+  d.coins = (d.coins||0) + amt;
+  S.ledger.push({ ts: Date.now(), date: today(), delta: amt, reason, ref: ref||null });
+  save();
+  return amt;
+}
+function spendCoins(amount, reason, ref){
+  if(S.coins < amount) return false;
+  S.coins -= amount;
+  S.ledger.push({ ts: Date.now(), date: today(), delta: -amount, reason, ref: ref||null });
+  save();
+  return true;
+}
+
+/* ---------- calc (spec §8) ---------- */
+function secPerRep(level, ex){ return (ex && ex.tempo) ? 4 : 3; }
+function restBetween(levelN){ return levelN <= 1 ? 45 : levelN <= 2 ? 35 : levelN <= 4 ? 30 : 25; }
+function plannedSeconds(plan, levelN){
+  const setGap = 20;
+  let work = 0;
+  plan.forEach(p => {
+    const ex = EXMAP[p.id];
+    const per = p.mode === 'reps' ? p.reps * secPerRep(levelN, ex) : p.hold;
+    work += p.sets * (per + setGap);
+  });
+  return Math.round(40 + work + restBetween(levelN) * Math.max(0, plan.length - 1) + 40);
+}
+function plannedWork(plan){
+  return plan.reduce((a,p) => a + p.sets * (p.mode === 'reps' ? p.reps : p.hold), 0);
+}
+function kcalFor(seconds, met, weightKg){
+  const w = weightKg || S.weights.length ? (S.weights.length ? S.weights[S.weights.length-1].kg : 75) : 75;
+  return Math.round(met * 3.5 * w / 200 * (seconds / 60));
+}
+function planMet(plan){
+  const mets = plan.map(p => (EXMAP[p.id] && EXMAP[p.id].met) || 4);
+  return mets.reduce((a,b)=>a+b,0) / mets.length;
+}
+
+/* ---------- current plan ---------- */
+function currentPlan(){
+  const levelId = S.stage;
+  const idx = S.history.filter(h => h.level === levelId).length % 4;
+  let plan = sessionPlan(levelId, idx);
+  if(S.settings.noJump){
+    plan = plan.map(p => {
+      let ex = EXMAP[p.id];
+      let hops = 0;
+      while(ex && ex.jump && ex.easier && EXMAP[ex.easier] && hops < 4){
+        ex = EXMAP[ex.easier];
+        hops++;
+      }
+      if(ex && ex.jump) return p;
+      if(hops > 0) return Object.assign({}, p, { id: ex.id, substituted: ex.id });
+      return p;
+    });
+    if(plan.length < 4){
+      ['march','plank_incline'].forEach(id => { if(!plan.find(p=>p.id===id)) plan.push({ id, sets:2, reps:0, hold:20, mode:'hold' }); });
+    }
+  }
+  return plan;
+}
+
+/* ---------- progression ---------- */
+function levelDone(levelId){
+  return S.history.filter(h => h.level === levelId).length;
+}
+function unlockCheck(){
+  const L = LEVELMAP[S.stage];
+  if(!L || !L.free) return;
+  if(S.stage === 'F1' && levelDone('F1') >= 4){
+    S.passed.F1 = true;
+    S.stage = 'F2';
+    S.sessionsInStage = 0;
+    S.lastLevel = 'F2';
+    save();
+    return 'F2';
+  }
+  if(S.stage === 'F2' && levelDone('F2') >= 4){
+    S.passed.F2 = true;
+    save();
+    return 'PAYWALL';
+  }
+  return null;
+}
+function stageInfo(){
+  const L = LEVELMAP[S.stage] || LEVELMAP.F1;
+  return L;
+}
+
+
+/* KILO v0.0.1 — UI helpers */
+const $ = sel => document.querySelector(sel);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function ringSVG(pct, size=176, stroke=10, color='#E61623'){
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, pct)));
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#2E3137" stroke-width="${stroke}"/>
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}"
+      stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"
+      style="transition:stroke-dashoffset .25s linear"/></svg>`;
+}
+
+function avatarSVG(opts={}){
+  const outfit = opts.outfit || (S.equipped && S.equipped.outfit) || 'fit_tee';
+  const shirt = outfit === 'fit_red' ? '#E61623' : outfit === 'fit_hoodie' ? '#1B1D21' : '#F2F3F5';
+  const shirtStroke = outfit === 'fit_tee' ? 'rgba(0,0,0,.15)' : 'rgba(255,255,255,.25)';
+  const hair = (S.inv || []).includes('hair_color') ? '#B4632A' : '#15171B';
+  const cap = (S.inv || []).includes('acc_cap');
+  const watch = (S.inv || []).includes('acc_watch');
+  const glow = (S.inv || []).includes('decor_ring');
+  return `<svg viewBox="0 0 170 200" role="img" aria-label="أفاتار كيلو">
+    ${glow ? '<ellipse cx="85" cy="100" rx="78" ry="94" fill="none" stroke="#D9A441" stroke-width="2" opacity=".7"/>' : ''}
+    <ellipse cx="85" cy="186" rx="46" ry="8" fill="#000" opacity=".35"/>
+    <circle cx="85" cy="40" r="24" fill="#C99A73"/>
+    <path d="M61 36a24 24 0 0 1 48 0c0 4-3 6-6 4-8-6-28-6-36 0-3 2-6 0-6-4z" fill="${hair}"/>
+    ${cap ? '<path d="M58 30h54a4 4 0 0 1 0 8H58a4 4 0 0 1 0-8z" fill="#E61623"/><path d="M58 34H44a3 3 0 0 0 0 6h14z" fill="#E61623"/>' : ''}
+    <circle cx="76" cy="42" r="2.4" fill="#15171B"/><circle cx="94" cy="42" r="2.4" fill="#15171B"/>
+    <path d="M79 52c3 3 9 3 12 0" stroke="#15171B" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M62 66h46c4 0 7 3 7 7v38c0 4-3 7-7 7H62c-4 0-7-3-7-7V73c0-4 3-7 7-7z" fill="${shirt}" stroke="${shirtStroke}" stroke-width="1.5"/>
+    <path d="M62 70l-12 34c-1 4 1 7 5 8s7-1 8-5l9-30z" fill="${shirt}" stroke="${shirtStroke}" stroke-width="1.5"/>
+    <path d="M108 70l12 34c1 4-1 7-5 8s-7-1-8-5l-9-30z" fill="${shirt}" stroke="${shirtStroke}" stroke-width="1.5"/>
+    ${watch ? '<rect x="38" y="104" width="10" height="7" rx="2" fill="#D9A441"/>' : ''}
+    <rect x="66" y="118" width="16" height="56" rx="7" fill="#2A2D33"/>
+    <rect x="88" y="118" width="16" height="56" rx="7" fill="#2A2D33"/>
+    <rect x="62" y="170" width="22" height="9" rx="4" fill="#F2F3F5"/>
+    <rect x="86" y="170" width="22" height="9" rx="4" fill="#F2F3F5"/>
+  </svg>`;
+}
+
+function topbar(){
+  return `<div class="topbar">
+    <img class="lg" src="${LOGO}" alt="KILO">
+    <div class="sp"></div>
+    <span class="pill"><span class="dot"></span><b class="num">${ar(S.coins)}</b> كوين</span>
+  </div>`;
+}
+function tabs(active){
+  const items = [
+    ['today','النهاردة','◉'],
+    ['progress','التقدم','▤'],
+    ['avatar','الأفاتار','☺'],
+    ['me','أنا','☰']
+  ];
+  return `<div class="tabs"><div class="in">${items.map(([k,label,ic]) =>
+    `<button class="tab ${active===k?'on':''}" data-act="go" data-view="${k}">
+      <span class="ic">${ic}</span><span>${label}</span></button>`).join('')}</div></div>`;
+}
+
+let toastTimer = null;
+function toast(msg){
+  let t = $('#toast');
+  if(!t){ t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
+  t.innerHTML = `<div>${esc(msg)}</div>`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.innerHTML = ''; }, 2200);
+}
+
+function openSheet(html){
+  closeSheet();
+  const bg = document.createElement('div');
+  bg.className = 'sheet-bg'; bg.id = 'sheet';
+  bg.innerHTML = `<div class="sheet">${html}</div>`;
+  bg.addEventListener('click', e => { if(e.target === bg) closeSheet(); });
+  document.body.appendChild(bg);
+}
+function closeSheet(){ const s = $('#sheet'); if(s) s.remove(); }
+
+/* tiny sound */
+let AC = null;
+function beep(freq=880, ms=90){
+  if(!S.settings.sounds) return;
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.frequency.value = freq; o.type = 'sine';
+    g.gain.value = 0.05;
+    o.connect(g); g.connect(AC.destination);
+    o.start(); o.stop(AC.currentTime + ms/1000);
+  }catch(e){}
+}
+
+function fmtMin(sec){ return Math.max(1, Math.round(sec/60)); }
+
+
+/* KILO v0.0.1 — onboarding + today */
+let ONB = { step:0, goal:'habit', level:'beginner', days:[0,2,4] };
+
+const GOALS = [
+  ['lose','أخس شوية','حركة كل يوم ودهون أقل، من غير جيم'],
+  ['tone','أشد جسمي','عضلات أوضح وقوة أكتر بوزن الجسم'],
+  ['strength','أقوى','أقدر أعمل بستول ودفع بذراع واحدة'],
+  ['habit','أعمل عادة','١٠ دقايق كل يوم، وخلاص']
+];
+const LEVELS_ONB = [
+  ['beginner','مبتدئ','معمليش تمرين من فترة'],
+  ['some','مبتدئ بسيط','بتمرن من وقت للتاني'],
+  ['fit','متقدم','بتمرن بانتظام']
+];
+
+function viewOnboarding(){
+  const step = ONB.step;
+  const bar = `<div class="bars">${[0,1,2].map(i => `<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
+  let body = '';
+  if(step === 0){
+    body = `<h1>إنت عايز إيه من كيلو؟</h1><p class="sub">اختار اللي قريب منك، وتقدر تغيّره بعدين.</p>
+      <div class="opts">${GOALS.map(([k,t,d]) =>
+        `<button class="opt ${ONB.goal===k?'on':''}" data-act="onb-goal" data-k="${k}">
+          <div><div class="t">${t}</div><div class="d">${d}</div></div><span class="tick">${ONB.goal===k?'✓':''}</span></button>`).join('')}</div>`;
+  } else if(step === 1){
+    body = `<h1>مستواك النهاردة؟</h1><p class="sub">كيلو بيبدأ معاك من F1، والباقي بيتبني على أداءك.</p>
+      <div class="opts">${LEVELS_ONB.map(([k,t,d]) =>
+        `<button class="opt ${ONB.level===k?'on':''}" data-act="onb-level" data-k="${k}">
+          <div><div class="t">${t}</div><div class="d">${d}</div></div><span class="tick">${ONB.level===k?'✓':''}</span></button>`).join('')}</div>`;
+  } else {
+    body = `<h1>أيام التمرين</h1><p class="sub">اختار الأيام اللي تقدر تتمرن فيها. ١٠ دقايق في اليوم كفاية.</p>
+      <div class="days">${DAYSHORT.map((d,i) =>
+        `<button class="day ${ONB.days.includes(i)?'on':''}" data-act="onb-day" data-i="${i}">${d}</button>`).join('')}</div>
+      <p class="tiny muted" style="margin-top:14px">${ONB.days.length ? 'اخترت ' + ar(ONB.days.length) + ' أيام في الأسبوع.' : 'اختار يوم واحد على الأقل.'}</p>`;
+  }
+  const canNext = step === 2 ? ONB.days.length > 0 : true;
+  return `<div class="onb">${bar}${body}
+    <div class="foot">
+      ${step > 0 ? '<button class="btn ghost" data-act="onb-back" style="margin-bottom:10px">رجوع</button>' : ''}
+      <button class="btn" data-act="onb-next" ${canNext?'':'disabled'}>${step===2?'ابدأ خطة كيلو':'التالي'}</button>
+      <p class="tiny muted center" style="margin-top:12px">مفيش تسجيل ولا إيميل. كل حاجة على جهازك.</p>
+    </div></div>`;
+}
+
+function viewToday(){
+  const plan = currentPlan();
+  const L = stageInfo();
+  const secs = plannedSeconds(plan, L.n);
+  const mins = fmtMin(secs);
+  const done = todayDone();
+  const doneCount = levelDone(S.stage);
+  const train = isTrainingDay();
+  const pct = done ? 1 : 0;
+  const nextLevelName = S.stage === 'F1' ? 'F2 — التثبيت' : S.stage === 'F2' ? 'L1 — التأسيس' : 'المستوى اللي بعده';
+
+  const line = done ? 'خلصت النهاردة. جسمك شكراً.' : !train ? 'النهاردة راحة، ولو حابب نتمرن برضه.' : '١٠ دقايق وخلصنا.';
+
+  const startLabel = done ? 'جلسة زيادة' : (S.active ? 'كمّل الجلسة' : 'ابدأ');
+
+  return `${topbar()}
+  <div class="screen">
+    <div class="card hero">
+      <span class="tag">${L.id} — ${L.ar}${L.free?' · مجاني':''}</span>
+      <h2>${done ? 'تمرين النهاردة خلص' : 'تمرين النهاردة'}</h2>
+      <p class="meta">${ar(plan.length)} تمارين · ≈${ar(mins)} دقايق · ${ar(plan.reduce((a,p)=>a+p.sets,0))} مجموعات</p>
+      <div class="ring-wrap"><div class="ring">${ringSVG(pct)}<div class="c">
+        <div class="big num">${done?'١٠٠٪':'٠٪'}</div><div class="cap">${done?'تم':'جاهز'}</div></div></div></div>
+      <button class="btn" data-act="start">${startLabel}</button>
+      <p class="tiny muted center" style="margin-top:10px">${line}</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="v num">${ar(S.coins)}</div><div class="kk">كوين</div></div>
+      <div class="stat"><div class="v num">${ar(S.streak)}</div><div class="kk">ستريك</div></div>
+      <div class="stat"><div class="v num">${ar((S.days[today()]||{}).water||0)}/٨</div><div class="kk">مية</div>
+        <button data-act="water">+ كوباية</button></div>
+      <div class="stat"><div class="v num">${S.weights.length?ar(S.weights[S.weights.length-1].kg):'—'}</div><div class="kk">كجم</div>
+        <button data-act="weigh">سجّل وزنك</button></div>
+    </div>
+
+    <div class="card">
+      <div class="row between"><span class="label">تقدّمك في ${L.id}</span><span class="tiny muted num">${ar(Math.min(doneCount,4))} من ٤ جلسات</span></div>
+      <div class="chart" style="height:8px;margin-top:10px"><div style="flex:1;height:6px;background:var(--c2);border-radius:99px;overflow:hidden">
+        <i style="display:block;height:100%;width:${Math.min(100, doneCount/4*100)}%;background:var(--r)"></i></div></div>
+      <p class="tiny muted" style="margin-top:10px">${doneCount>=4 && S.stage!=='F2' ? 'خلصت ' + L.id + '. الجاي: ' + nextLevelName : 'بعد ٤ جلسات، كيلو بيفتح المستوى اللي بعده.'}</p>
+    </div>
+
+    <div class="card flat">
+      <p class="small">${esc(line)}</p>
+    </div>
+  </div>
+  ${tabs('today')}`;
+}
+
+
+/* KILO v0.0.1 — progress, levels, avatar, streak, me */
+function last7(){
+  const out = [];
+  for(let i=6;i>=0;i--){
+    const d = addDays(today(), -i);
+    const rec = S.days[d] || {};
+    out.push({ d, n: rec.sessions || 0, dow: parseD(d).getDay() });
+  }
+  return out;
+}
+function totalStats(){
+  const sessions = S.history.length;
+  const secs = S.history.reduce((a,h)=>a+h.seconds,0);
+  const kcal = S.history.reduce((a,h)=>a+h.kcal,0);
+  return { sessions, mins: Math.round(secs/60), kcal };
+}
+function levelDot(l){
+  const done = levelDone(l.id);
+  const isCur = S.stage === l.id;
+  const passed = S.passed[l.id];
+  let cls = 'dot';
+  if(l.free){
+    if(passed || (done>=4)) cls += ' done';
+    else if(isCur) cls += ' cur';
+    else cls += ' free';
+  } else {
+    cls += ' lock';
+  }
+  const lock = !l.free ? '<span class="lk">🔒</span>' : '';
+  return `<button class="${cls}" data-act="level" data-id="${l.id}">${lock}${l.id}</button>`;
+}
+function viewProgress(){
+  const t = totalStats();
+  const days = last7();
+  const max = Math.max(1, ...days.map(d=>d.n));
+  return `${topbar()}
+  <div class="screen">
+    <h2 style="font-size:20px;margin-bottom:12px">التقدم</h2>
+    <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat"><div class="v num">${ar(t.sessions)}</div><div class="kk">جلسة</div></div>
+      <div class="stat"><div class="v num">${ar(t.mins)}</div><div class="kk">دقيقة</div></div>
+      <div class="stat"><div class="v num">≈${ar(t.kcal)}</div><div class="kk">كالوري</div></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="row between"><span class="label">آخر ٧ أيام</span><span class="tiny muted">${ar(days.reduce((a,d)=>a+d.n,0))} جلسة</span></div>
+      <div class="chart">${days.map(d=>`<div class="bar">
+        <i class="${d.n?'on':''}" style="height:${Math.max(4, d.n/max*80)}px"></i>
+        <span>${DAYSHORT[d.dow]}</span></div>`).join('')}</div>
+    </div>
+
+    <div class="card">
+      <div class="row between"><span class="label">المستويات</span>
+        <span class="tiny muted">F1 · F2 مجاني</span></div>
+      <div class="dots">${LEVELS.map(levelDot).join('')}</div>
+      <p class="tiny muted" style="margin-top:12px">المستويات L1–L10 مقفولة في v0.0.1 — الدفع هيتضاف بعدين.</p>
+    </div>
+
+    <div class="card">
+      <div class="row between"><span class="label">سجل الجلسات</span>
+        <button class="tiny" style="color:var(--m)" data-act="go" data-view="streak">الستريك ›</button></div>
+      ${S.history.length ? S.history.slice(-5).reverse().map(h=>`
+        <div class="li">
+          <div class="grow"><div class="small">${esc((LEVELMAP[h.level]||{}).id||h.level)} — ${esc((LEVELMAP[h.level]||{}).ar||'')}</div>
+            <div class="tiny muted">${esc(h.date)} · ${ar(Math.round(h.seconds/60))} د · ≈${ar(h.kcal)} كالوري</div></div>
+          <span class="badge ${h.completion>=0.9?'g':''}">${ar(Math.round(h.completion*100))}٪</span>
+        </div>`).join('') : '<p class="small muted" style="margin-top:10px">لسه مفيش جلسات. ابدأ النهاردة.</p>'}
+    </div>
+  </div>
+  ${tabs('progress')}`;
+}
+
+function viewLevelSheet(id){
+  const L = LEVELMAP[id];
+  if(!L) return;
+  if(!L.free){
+    openSheet(`<h3>${L.id} — ${esc(L.ar)}</h3>
+      <p>المستوى ده مدفوع وجزء من الباقة الكاملة (١٠ مستويات). الدفع هيتضاف في نسخة بعد كده — مفيش أي شراء في v0.0.1.</p>
+      <div class="btn-row"><button class="btn ghost" data-act="close">تمام</button>
+      <button class="btn" data-act="locked-pay">افتح</button></div>`);
+    return;
+  }
+  const done = levelDone(id);
+  openSheet(`<h3>${L.id} — ${esc(L.ar)}</h3>
+    <p>${ar(L.ex.length)} تمارين · ٤ جلسات · ${ar(done)} جلسة خلصتها.</p>
+    <div class="wrap" style="margin-bottom:16px">${L.ex.map(x=>`<span class="badge">${esc(EXMAP[x]?EXMAP[x].ar:x)}</span>`).join('')}</div>
+    <button class="btn ghost" data-act="close">تمام</button>`);
+}
+
+function viewStreak(){
+  const now = new Date();
+  const y = now.getFullYear(), m = now.getMonth();
+  const first = new Date(y, m, 1);
+  const startDow = first.getDay();
+  const dim = new Date(y, m+1, 0).getDate();
+  const cells = [];
+  for(let i=0;i<startDow;i++) cells.push('<div class="c empty"></div>');
+  for(let d=1; d<=dim; d++){
+    const date = `${y}-${pad(m+1)}-${pad(d)}`;
+    const rec = S.days[date];
+    let cls = 'c';
+    if(rec && rec.done) cls += ' done';
+    else if(S.freezeLog.some(f => f.date === date)) cls += ' frozen';
+    else if(date < today()){
+      const dow = parseD(date).getDay();
+      cls += (S.profile.days||[]).includes(dow) ? ' miss' : '';
+    }
+    cells.push(`<div class="${cls}">${ar(d)}</div>`);
+  }
+  const monthName = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][m];
+  return `${topbar()}
+  <div class="screen">
+    <div class="row between" style="margin-bottom:12px">
+      <h2 style="font-size:20px">الستريك</h2>
+      <button class="tiny" style="color:var(--m)" data-act="go" data-view="progress">‹ رجوع</button>
+    </div>
+    <div class="card center">
+      <div class="big num" style="font:800 44px var(--kf)">${ar(S.streak)}</div>
+      <p class="small muted">يوم ورا يوم</p>
+      <p class="tiny muted" style="margin-top:8px">أحسن ستريك: ${ar(S.bestStreak)} · تجميدات متاحة: ${ar(S.freezes)}</p>
+    </div>
+    <div class="card">
+      <div class="row between"><span class="label">${monthName} ${ar(y)}</span>
+        <span class="tiny muted">🟢 تم · 🔴 فات · 🟡 مجمّد</span></div>
+      <div class="cal">${DAYSHORT.map(d=>`<div class="h">${d}</div>`).join('')}${cells.join('')}</div>
+    </div>
+    <div class="card">
+      <div class="row between"><div><div class="small">تجميد يوم</div><div class="tiny muted">يحمي الستريك لو فاتك يوم · ٣٠٠ كوين · ٢ في الشهر</div></div>
+        <button class="btn sm ghost" data-act="buy-freeze">${ar(300)}</button></div>
+    </div>
+  </div>
+  ${tabs('progress')}`;
+}
+
+function viewAvatar(){
+  const owned = S.inv || [];
+  return `${topbar()}
+  <div class="screen">
+    <h2 style="font-size:20px;margin-bottom:12px">الأفاتار</h2>
+    <div class="card center">
+      <div class="avatar-stage">${avatarSVG()}</div>
+      <p class="small" style="margin-top:8px">أفاتار كيلو بيكبر مع التزامك، مش مع صورة.</p>
+      <p class="tiny muted">كوينزك: <b class="num">${ar(S.coins)}</b></p>
+    </div>
+    <div class="card">
+      <div class="row between"><span class="label">متجر الكوينز</span><span class="tiny muted">بدون فلوس حقيقية</span></div>
+      ${SHOP.filter(i=>i.id!=='freeze').map(i=>{
+        const has = owned.includes(i.id);
+        const eq = S.equipped.outfit === i.id;
+        return `<div class="li"><div class="grow">
+          <div class="small">${esc(i.ar)}</div><div class="tiny muted">${esc(i.cat)} · ${ar(i.price)} كوين</div></div>
+          ${has
+            ? `<button class="btn sm ${eq?'line':'ghost'}" data-act="equip" data-id="${i.id}">${eq?'مشغّل':'شغّله'}</button>`
+            : `<button class="btn sm ghost" data-act="buy" data-id="${i.id}">${ar(i.price)}</button>`}
+        </div>`;
+      }).join('')}
+    </div>
+  </div>
+  ${tabs('avatar')}`;
+}
+
+function viewMe(){
+  const p = S.profile;
+  const goalName = (GOALS.find(g=>g[0]===p.goal)||GOALS[3])[1];
+  return `${topbar()}
+  <div class="screen">
+    <h2 style="font-size:20px;margin-bottom:12px">أنا</h2>
+    <div class="card">
+      <div class="row"><div class="avatar-stage" style="width:64px;height:76px">${avatarSVG()}</div>
+        <div class="grow"><div class="small">${esc(p.name || 'صاحب كيلو')}</div>
+        <div class="tiny muted">${esc(goalName)} · ${ar((p.days||[]).length)} أيام في الأسبوع</div></div>
+        <button class="btn sm ghost" data-act="edit-days">الأيام</button></div>
+    </div>
+
+    <div class="card">
+      <div class="li"><div class="grow"><div class="small">الصوت</div><div class="tiny muted">تنبيه في آخر ٣ ثواني</div></div>
+        <button class="sw2 ${S.settings.sounds?'on':''}" data-act="toggle" data-k="sounds" aria-label="الصوت"></button></div>
+      <div class="li"><div class="grow"><div class="small">تذكير يومي</div><div class="tiny muted">رسالة واحدة في اليوم</div></div>
+        <button class="sw2 ${S.settings.remind?'on':''}" data-act="toggle" data-k="remind" aria-label="تذكير"></button></div>
+      <div class="li"><div class="grow"><div class="small">فلتر الأمان</div><div class="tiny muted">شيل أي تمرين فيه نط</div></div>
+        <button class="sw2 ${S.settings.noJump?'on':''}" data-act="toggle" data-k="noJump" aria-label="فلتر"></button></div>
+    </div>
+
+    <div class="card">
+      <div class="li"><div class="grow"><div class="small">الستريك</div><div class="tiny muted">${ar(S.streak)} يوم</div></div>
+        <button class="btn sm ghost" data-act="go" data-view="streak">افتح</button></div>
+      <div class="li"><div class="grow"><div class="small">عن كيلو</div><div class="tiny muted">KILO v0.0.1 — نسخة تجريبية</div></div></div>
+      <div class="li"><div class="grow"><div class="small">الباقة الكاملة</div><div class="tiny muted">١٠ مستويات · الدفع هيتضاف بعدين</div></div>
+        <button class="btn sm ghost" data-act="locked-pay">اعرف أكتر</button></div>
+    </div>
+
+    <div class="card">
+      <button class="btn ghost" data-act="reset">مسح البيانات والبدء من جديد</button>
+      <p class="tiny muted center" style="margin-top:10px">كل حاجة محفوظة على المتصفح بس. مفيش سيرفر ولا حساب.</p>
+    </div>
+  </div>
+  ${tabs('me')}`;
+}
+
+
+/* KILO v0.0.1 — session player */
+let P = null, PT = null, lastTick = 0;
+
+const PREP_SECONDS = 15;
+const REST_SECONDS = 10;
+
+function setDuration(item){
+  const ex = EXMAP[item.id] || {};
+  if(item.mode === 'reps') return item.reps * ((ex.tempo) ? 4 : 3);
+  return item.hold;
+}
+function setLabel(item){
+  const ex = EXMAP[item.id] || {};
+  if(item.mode === 'reps') return `${ar(item.reps)} تكرار`;
+  return `${ar(item.hold)} ثانية`;
+}
+function fmtClock(sec){
+  sec = Math.max(0, Math.ceil(sec));
+  const m = Math.floor(sec/60), s = sec%60;
+  return `${ar(m)}:${ar(pad(s))}`;
+}
+
+function startSession(){
+  if(S.active){ resumeSession(); return; }
+  const plan = currentPlan();
+  P = {
+    plan: JSON.parse(JSON.stringify(plan)),
+    idx: 0, set: 0, phase: 'prep', remain: PREP_SECONDS, paused: false,
+    plannedWork: plannedWork(plan), doneWork: 0, quality: true,
+    elapsed: 0, startedAt: Date.now(), swapped: [], level: S.stage
+  };
+  persistActive();
+  renderPlayer();
+  startTimer();
+}
+function resumeSession(){
+  const a = S.active;
+  if(!a){ startSession(); return; }
+  P = Object.assign({}, a, { paused:false });
+  if(P.phase === 'done'){ S.active = null; save(); P = null; return; }
+  renderPlayer();
+  startTimer();
+}
+function persistActive(){
+  if(!P){ S.active = null; }
+  else S.active = {
+    plan: P.plan, idx: P.idx, set: P.set, phase: P.phase, remain: P.remain,
+    plannedWork: P.plannedWork, doneWork: P.doneWork, quality: P.quality,
+    elapsed: P.elapsed, startedAt: P.startedAt, swapped: P.swapped, level: P.level
+  };
+  save();
+}
+
+function startTimer(){
+  clearInterval(PT);
+  lastTick = performance.now();
+  PT = setInterval(tick, 200);
+}
+function stopTimer(){ clearInterval(PT); PT = null; }
+
+function tick(){
+  if(!P || P.paused) { lastTick = performance.now(); return; }
+  const now = performance.now();
+  const dt = (now - lastTick) / 1000;
+  lastTick = now;
+  if(P.phase === 'work') P.elapsed += dt;
+  P.remain -= dt;
+  if(P.remain <= 0){
+    if(P.phase === 'prep'){ goWork(); }
+    else if(P.phase === 'work'){ completeSet(false); }
+    else if(P.phase === 'rest'){ advance(); }
+    return;
+  }
+  paintTick();
+}
+
+function paintTick(){
+  const t = $('#pTimer'); if(t) t.textContent = P.phase === 'work' ? fmtClock(P.remain) : fmtClock(P.remain);
+  const r = $('#pRing'); if(r){
+    const dur = P.phase === 'prep' ? PREP_SECONDS : (P.phase === 'rest' ? P.restTotal || REST_SECONDS : (P.setTotal || 1));
+    const pct = 1 - Math.max(0, P.remain) / dur;
+    const rad = (196 - 10) / 2, c = 2 * Math.PI * rad;
+    r.setAttribute('stroke-dashoffset', (c * (1 - pct)).toFixed(1));
+  }
+  const rem = $('#pRemain');
+  if(rem) rem.textContent = 'باقي ≈' + ar(Math.max(1, Math.round((totalRemaining())/60))) + ' دقيقة';
+}
+
+function totalRemaining(){
+  let s = Math.max(0, P.remain);
+  const cur = P.plan[P.idx];
+  if(P.phase === 'work') s += (cur.sets - P.set - 1) * (setDuration(cur) + 20);
+  for(let i = P.idx + 1; i < P.plan.length; i++){
+    s += P.plan[i].sets * (setDuration(P.plan[i]) + 20) + REST_SECONDS;
+  }
+  return s;
+}
+
+function goWork(){
+  P.phase = 'work';
+  const item = P.plan[P.idx];
+  P.setTotal = setDuration(item);
+  P.remain = P.setTotal;
+  P.paused = false;
+  persistActive();
+  renderPlayer();
+  beep(660, 80);
+}
+function completeSet(early){
+  const item = P.plan[P.idx];
+  const planned = item.mode === 'reps' ? item.reps : item.hold;
+  const spent = Math.max(0, (P.setTotal || setDuration(item)) - Math.max(0, P.remain));
+  const done = early ? Math.min(planned, Math.floor(item.mode === 'reps' ? spent / 3 : spent)) : planned;
+  P.doneWork += done;
+  if(done < planned) P.quality = false;
+  if(P.set + 1 < item.sets){
+    P.set += 1;
+    startRest();
+  } else if(P.idx + 1 < P.plan.length){
+    P.idx += 1; P.set = 0;
+    startRest();
+  } else {
+    finishSession();
+  }
+}
+function startRest(){
+  P.phase = 'rest';
+  P.restTotal = REST_SECONDS;
+  P.remain = REST_SECONDS;
+  persistActive();
+  renderPlayer();
+}
+function advance(){
+  if(P.phase === 'rest'){
+    goWork();
+    return;
+  }
+  if(P.phase === 'prep'){ goWork(); }
+}
+
+function nextUp(){
+  const item = P.plan[P.idx];
+  if(!item) return null;
+  const afterSet = P.set + 1;
+  if(afterSet < item.sets) return { title: EXMAP[item.id].ar, sub: 'المجموعة ' + ar(afterSet + 1) + ' من ' + ar(item.sets) };
+  const nx = P.plan[P.idx + 1];
+  if(nx) return { title: EXMAP[nx.id].ar, sub: 'التمرين الجاي · ' + setLabel(nx) };
+  return null;
+}
+
+function renderPlayer(){
+  const item = P.plan[P.idx];
+  const ex = EXMAP[item.id] || { ar:item.id, en:'' };
+  const totalSets = P.plan.reduce((a,p)=>a+p.sets,0);
+  const doneSets = P.plan.slice(0, P.idx).reduce((a,p)=>a+p.sets,0) + P.set;
+  const pct = Math.min(100, (doneSets / Math.max(1,totalSets)) * 100);
+  const head = `<div class="pbar"><i style="width:${pct}%"></i></div>
+    <div class="phead"><span>${esc((LEVELMAP[P.level]||{}).id || '')} · ${ar(P.idx+1)}/${ar(P.plan.length)}</span>
+    <span id="pRemain">باقي ≈${ar(Math.max(1, Math.round(totalRemaining()/60)))} دقيقة</span>
+    <button data-act="quit" style="color:var(--m);font-size:12px">خروج</button></div>`;
+
+  let main = '';
+  if(P.phase === 'prep'){
+    main = `<h2>استعد</h2>
+      <p class="muted small">هتبدأ في ${ar(PREP_SECONDS)} ثانية</p>
+      <div class="big-ring">${ringSVG(0, 196, 10)}<div class="c"><div class="t" id="pTimer">${fmtClock(P.remain)}</div>
+        <div class="cap">التحضير</div></div></div>
+      <div class="pnext"><div><div class="kk">التمرين الأول</div><div class="v">${esc(ex.ar)}</div></div>
+        <span class="badge">${setLabel(item)}</span></div>
+      <div class="pctrl"><button class="btn" data-act="prep-skip">يلا بينا</button></div>`;
+  } else if(P.phase === 'work'){
+    const pips = Array.from({length:item.sets}, (_,i)=>`<span class="pip ${i<P.set?'on':''}"></span>`).join('');
+    main = `<h2>${esc(ex.ar)}</h2><div class="en">${esc(ex.en)}</div>
+      <div class="big-ring">${ringSVG(0, 196, 10)}<div class="c"><div class="t" id="pTimer">${fmtClock(P.remain)}</div>
+        <div class="cap">${setLabel(item)}</div></div></div>
+      <div class="pips">${pips}</div>
+      <p class="tiny muted">مجموعة ${ar(P.set+1)} من ${ar(item.sets)}</p>
+      <div class="pnext"><div><div class="kk">الجاي</div><div class="v">${esc((nextUp()||{}).title || 'خلصنا')}</div></div>
+        <span class="badge">${esc((nextUp()||{}).sub || '')}</span></div>
+      <div class="pctrl"><button class="btn" data-act="set-done">خلصت</button></div>
+      <div class="mini">
+        <button data-act="pause">${P.paused?'كمّل':'إيقاف مؤقت'}</button>
+        <button data-act="easier">صعب عليا</button>
+        <button data-act="pain">في ألم</button>
+      </div>`;
+  } else if(P.phase === 'rest'){
+    const nx = nextUp();
+    main = `<h2>راحة</h2>
+      <div class="big-ring">${ringSVG(0, 196, 10)}<div class="c"><div class="t" id="pTimer">${fmtClock(P.remain)}</div>
+        <div class="cap">ثانية</div></div></div>
+      <p class="small muted">${esc(P.set === 0 ? 'التمرين الجاي على طول.' : 'خد نفسك، وكمّل.')}</p>
+      <div class="pnext"><div><div class="kk">الجاي</div><div class="v">${esc(nx?nx.title:'ملخص الجلسة')}</div></div>
+        <span class="badge">${esc(nx?nx.sub:'آخر تمرين')}</span></div>
+      <div class="pctrl"><button class="btn" data-act="rest-add">زيد الوقت +١٠</button></div>
+      <div class="mini"><button data-act="rest-skip">تخطى</button></div>`;
+  }
+  const el = $('#player');
+  if(el) el.remove();
+  const wrap = document.createElement('div');
+  wrap.className = 'player'; wrap.id = 'player';
+  wrap.innerHTML = `${head}<div class="pmain">${main}</div>`;
+  document.body.appendChild(wrap);
+  paintTick();
+}
+
+function swapEasier(){
+  const item = P.plan[P.idx];
+  const ex = EXMAP[item.id];
+  const easierId = ex && ex.easier;
+  if(!easierId || !EXMAP[easierId]){ toast('دي أسهل نسخة في العيلة'); return; }
+  const nEx = EXMAP[easierId];
+  const newItem = {
+    id: easierId, sets: item.sets, mode: nEx.mode,
+    reps: nEx.mode === 'reps' ? Math.min(item.reps || nEx.reps, nEx.reps) : 0,
+    hold: nEx.mode === 'reps' ? 0 : Math.max(10, Math.round((item.hold||nEx.hold) * 0.8))
+  };
+  P.plan[P.idx] = newItem;
+  P.quality = false;
+  P.swapped.push(easierId);
+  P.plannedWork = plannedWork(P.plan);
+  P.setTotal = setDuration(newItem);
+  P.remain = P.setTotal;
+  persistActive();
+  renderPlayer();
+  toast('بدّلناها بـ' + nEx.ar);
+}
+
+function finishSession(aborted){
+  stopTimer();
+  const item = P.plan[P.idx] || {};
+  const secs = Math.round(P.elapsed);
+  const completion = Math.min(1, P.doneWork / Math.max(1, P.plannedWork));
+  const quality = P.quality && completion >= 0.9;
+  const met = planMet(P.plan);
+  const kcal = Math.max(0, Math.round(met * 3.5 * (S.weights.length ? S.weights[S.weights.length-1].kg : 75) / 200 * (secs/60)));
+  const firstToday = !todayDone();
+  let earned = 0, parts = [];
+  if(!aborted && completion >= 0.4){
+    const base = firstToday ? COINS.session : COINS.extra_session;
+    const got = awardCoins('session', base, today());
+    earned += got; if(got) parts.push(['جلسة', got]);
+    if(quality){
+      const q = awardCoins('quality', COINS.quality, today());
+      earned += q; if(q) parts.push(['جودة', q]);
+    }
+  }
+  S.history.push({
+    ts: Date.now(), date: today(), level: P.level, plannedWork: P.plannedWork,
+    doneWork: P.doneWork, completion, kcal, seconds: secs, coins: earned,
+    substituted: P.swapped.slice(), aborted: !!aborted
+  });
+  const d = dayRec();
+  if(!aborted && completion >= 0.4){
+    d.sessions = (d.sessions||0) + 1;
+    d.done = true;
+    updateStreak();
+  }
+  if(aborted) S.pain = true;
+  S.active = null;
+  save();
+  const summary = { completion, earned, parts, kcal, secs, firstToday, aborted, quality };
+  P = null;
+  const el = $('#player'); if(el) el.remove();
+  showSummary(summary);
+}
+
+function updateStreak(){
+  const t = today();
+  if(S.lastDone === t) return;
+  if(!S.lastDone){ S.streak = 1; }
+  else {
+    const gap = daysBetween(S.lastDone, t);
+    if(gap === 1) S.streak += 1;
+    else if(gap === 2 && S.freezes > 0){
+      S.freezes -= 1;
+      S.freezeLog.push({ date: addDays(S.lastDone, 1), month: t.slice(0,7) });
+      S.streak += 1;
+    } else S.streak = 1;
+  }
+  S.lastDone = t;
+  S.bestStreak = Math.max(S.bestStreak || 0, S.streak);
+  if(S.streak === 7){ const g = awardCoins('streak_7', COINS.streak_7); if(g) toast('ستريك ٧ أيام! +' + ar(g) + ' كوين'); }
+  if(S.streak === 30){ const g = awardCoins('streak_30', COINS.streak_30); if(g) toast('ستريك ٣٠ يوم! +' + ar(g) + ' كوين'); }
+  save();
+}
+
+function showSummary(sm){
+  const unlocked = unlockCheck();
+  const pct = Math.round(sm.completion * 100);
+  const el = document.createElement('div');
+  el.className = 'player'; el.id = 'player';
+  el.innerHTML = `<div class="pmain" style="justify-content:center">
+    <h2>${sm.aborted ? 'وقفنا هنا' : 'خلصت الجلسة'}</h2>
+    <div class="big-ring">${ringSVG(sm.completion, 196, 10, sm.aborted ? '#D9A441' : '#E61623')}
+      <div class="c"><div class="t">${ar(pct)}٪</div><div class="cap">من الخطة</div></div></div>
+    <div class="stats" style="width:100%;max-width:420px">
+      <div class="stat"><div class="v num">${ar(Math.round(sm.secs/60))}</div><div class="kk">دقيقة</div></div>
+      <div class="stat"><div class="v num">≈${ar(sm.kcal)}</div><div class="kk">كالوري</div></div>
+      <div class="stat"><div class="v num">+${ar(sm.earned)}</div><div class="kk">كوين</div></div>
+      <div class="stat"><div class="v num">${ar(S.streak)}</div><div class="kk">ستريك</div></div>
+    </div>
+    <div class="card" style="width:100%;max-width:420px;margin-top:12px;text-align:right">
+      ${sm.parts.length ? sm.parts.map(([k,v])=>`<div class="row between"><span class="small">${esc(k)}</span><span class="small num">+${ar(v)}</span></div>`).join('')
+        : '<p class="small muted">مفيش كوينز المرة دي. كمّل الجلسة كاملة في المرة الجاية.</p>'}
+      <hr>
+      <div class="row between"><span class="small">رصيدك</span><span class="small num">${ar(S.coins)} كوين</span></div>
+      ${unlocked === 'F2' ? '<p class="small" style="color:var(--green);margin-top:10px">فتحت F2 — التثبيت.</p>' : ''}
+      ${unlocked === 'PAYWALL' ? '<p class="small" style="color:var(--g);margin-top:10px">خلصت F2. المستويات اللي بعدها مدفوعة — الدفع هيتضاف بعدين.</p>' : ''}
+    </div>
+    <div style="width:100%;max-width:420px;margin-top:14px">
+      <button class="btn" data-act="summary-done">تمام</button>
+    </div>
+  </div>`;
+  document.body.appendChild(el);
+}
+
+
+/* KILO v0.0.1 — router, actions, boot */
+let VIEW = 'today';
+
+function render(){
+  const app = $('#app');
+  if(!S.onboarding){ app.innerHTML = viewOnboarding(); return; }
+  if(VIEW === 'today') app.innerHTML = viewToday();
+  else if(VIEW === 'progress') app.innerHTML = viewProgress();
+  else if(VIEW === 'avatar') app.innerHTML = viewAvatar();
+  else if(VIEW === 'me') app.innerHTML = viewMe();
+  else if(VIEW === 'streak') app.innerHTML = viewStreak();
+  else app.innerHTML = viewToday();
+}
+
+const ACT = {
+  go(el){ VIEW = el.dataset.view; window.scrollTo(0,0); render(); },
+  'onb-goal'(el){ ONB.goal = el.dataset.k; render(); },
+  'onb-level'(el){ ONB.level = el.dataset.k; render(); },
+  'onb-day'(el){
+    const i = +el.dataset.i;
+    ONB.days = ONB.days.includes(i) ? ONB.days.filter(x=>x!==i) : ONB.days.concat(i).sort();
+    render();
+  },
+  'onb-back'(){ ONB.step = Math.max(0, ONB.step-1); render(); },
+  'onb-next'(){
+    if(ONB.step < 2){ ONB.step++; render(); return; }
+    S.profile.goal = ONB.goal;
+    S.profile.level = ONB.level;
+    S.profile.days = ONB.days.length ? ONB.days : [0,2,4];
+    S.onboarding = true;
+    S.stage = 'F1';
+    save(); VIEW = 'today'; render();
+    toast('خطتك جاهزة — F1');
+  },
+  start(){
+    if(S.active){ resumeSession(); }
+    else startSession();
+  },
+  water(){
+    const d = dayRec();
+    if((d.water||0) >= 8){ toast('خلصت ٨ كوبايات النهاردة'); return; }
+    d.water = (d.water||0) + 1;
+    const got = awardCoins('water', COINS.water_cup, today());
+    save(); render();
+    toast('+' + ar(got) + ' كوين · ' + ar(d.water) + '/٨');
+  },
+  weigh(){
+    const last = S.lastWeighIn ? daysBetween(S.lastWeighIn, today()) : 99;
+    openSheet(`<h3>تسجيل الوزن</h3>
+      <p>${last < 7 ? 'سجلت وزنك من ' + ar(last) + ' أيام. الكوينز مرة كل ٧ أيام.' : 'مرة كل ٧ أيام · +' + ar(COINS.weigh_in) + ' كوين'}</p>
+      <input id="wIn" type="number" inputmode="decimal" placeholder="الوزن بالكيلو" value="${S.weights.length?S.weights[S.weights.length-1].kg:''}"
+        style="width:100%;padding:14px;border-radius:12px;background:var(--c2);border:1px solid var(--l);color:#fff;font:500 16px var(--sa);margin-bottom:14px">
+      <div class="btn-row"><button class="btn ghost" data-act="close">إلغاء</button>
+      <button class="btn" data-act="weigh-save">سجّل</button></div>`);
+  },
+  'weigh-save'(){
+    const v = parseFloat(($('#wIn')||{}).value);
+    if(!v || v < 30 || v > 300){ toast('اكتب وزن صحيح'); return; }
+    const last = S.lastWeighIn ? daysBetween(S.lastWeighIn, today()) : 99;
+    S.weights.push({ date: today(), kg: v });
+    let got = 0;
+    if(last >= 7){ got = awardCoins('weigh_in', COINS.weigh_in, today()); S.lastWeighIn = today(); }
+    save(); closeSheet(); render();
+    toast(got ? '+' + ar(got) + ' كوين' : 'اتسجل');
+  },
+  level(el){ viewLevelSheet(el.dataset.id); },
+  'locked-pay'(){
+    openSheet(`<h3>الباقة الكاملة</h3>
+      <p>١٠ مستويات (L1–L10) من التأسيس للاحتراف. في v0.0.1 مفيش دفع حقيقي — الزر بيوضح إن الشراء هيتضاف في نسخة بعد كده.</p>
+      <div class="btn-row"><button class="btn ghost" data-act="close">تمام</button>
+      <button class="btn" data-act="locked-ok">افتح</button></div>`);
+  },
+  'locked-ok'(){
+    closeSheet();
+    openSheet(`<h3>الدفع لسه مش متاح</h3>
+      <p>دي نسخة تجريبية (v0.0.1). مفيش بوابة دفع ولا شراء. F1 وF2 كاملين مجاناً، والباقي هيتفتح مع الإطلاق.</p>
+      <button class="btn ghost" data-act="close">تمام</button>`);
+  },
+  close(){ closeSheet(); },
+  'buy-freeze'(){
+    const m = today().slice(0,7);
+    const used = (S.freezeLog||[]).filter(f => f.month === m).length + (S.freezesBoughtMonth === m ? 1 : 0);
+    if(S.coins < 300){ toast('محتاج ٣٠٠ كوين'); return; }
+    if(S.freezes >= 2){ toast('معاك ٢ تجميد بالفعل'); return; }
+    if(!spendCoins(300, 'freeze', today())){ toast('محتاج ٣٠٠ كوين'); return; }
+    S.freezes = (S.freezes||0) + 1;
+    S.freezesBoughtMonth = m;
+    save(); render(); toast('اتضاف تجميد يوم');
+  },
+  buy(el){
+    const it = SHOP.find(i => i.id === el.dataset.id);
+    if(!it) return;
+    if((S.inv||[]).includes(it.id)){ return; }
+    if(S.coins < it.price){ toast('كوينزك مش كفاية'); return; }
+    if(!spendCoins(it.price, 'shop', it.id)) return;
+    S.inv = (S.inv||[]).concat(it.id);
+    if(it.id.startsWith('fit_')) S.equipped.outfit = it.id;
+    save(); render(); toast('اشتريت ' + it.ar);
+  },
+  equip(el){
+    S.equipped.outfit = el.dataset.id;
+    save(); render();
+  },
+  toggle(el){
+    const k = el.dataset.k;
+    S.settings[k] = !S.settings[k];
+    save(); render();
+    if(k === 'remind' && S.settings.remind) toast('التذكير هيتضاف مع تطبيق الموبايل');
+  },
+  'edit-days'(){
+    openSheet(`<h3>أيام التمرين</h3><p>اختار الأيام اللي بتتمرن فيها.</p>
+      <div class="days" id="dayPick">${DAYSHORT.map((d,i)=>
+        `<button class="day ${(S.profile.days||[]).includes(i)?'on':''}" data-act="pick-day" data-i="${i}">${d}</button>`).join('')}</div>
+      <button class="btn" style="margin-top:16px" data-act="close">تمام</button>`);
+  },
+  'pick-day'(el){
+    const i = +el.dataset.i;
+    const days = S.profile.days || [];
+    S.profile.days = days.includes(i) ? days.filter(x=>x!==i) : days.concat(i).sort();
+    if(!S.profile.days.length) S.profile.days = [i];
+    save();
+    el.classList.toggle('on');
+    render();
+  },
+  reset(){
+    openSheet(`<h3>مسح البيانات؟</h3><p>هيتمسح تقدمك وكوينزك من المتصفح. الخطوة دي مش بترجع.</p>
+      <div class="btn-row"><button class="btn ghost" data-act="close">إلغاء</button>
+      <button class="btn" data-act="reset-ok">امسح</button></div>`);
+  },
+  'reset-ok'(){
+    resetAll(); ONB = { step:0, goal:'habit', level:'beginner', days:[0,2,4] };
+    closeSheet(); VIEW = 'today'; render();
+  },
+
+  /* player */
+  'prep-skip'(){ P.remain = 0; goWork(); },
+  'set-done'(){ completeSet(true); },
+  pause(){
+    P.paused = !P.paused;
+    renderPlayer();
+    toast(P.paused ? 'اتوقف' : 'كمّلنا');
+  },
+  easier(){ swapEasier(); },
+  pain(){
+    P.paused = true;
+    openSheet(`<h3>قفّ هنا لو في ألم</h3>
+      <p>الألم مش علامة إنك محتاج تشد أكتر. اختار اللي يناسبك.</p>
+      <div class="btn-row"><button class="btn ghost" data-act="pain-easier">كمّل بأسهل</button>
+      <button class="btn" data-act="pain-stop">أنهي الجلسة</button></div>`);
+  },
+  'pain-easier'(){ closeSheet(); P.paused = false; S.pain = true; save(); swapEasier(); },
+  'pain-stop'(){ closeSheet(); finishSession(true); },
+  'rest-add'(){ P.remain += 10; P.restTotal = (P.restTotal||REST_SECONDS) + 10; paintTick(); toast('+١٠ ثواني'); },
+  'rest-skip'(){ P.remain = 0; advance(); },
+  quit(){
+    openSheet(`<h3>تخرج من الجلسة؟</h3><p>تقدمك في الجلسة هيتحفظ وتقدر ترجع له.</p>
+      <div class="btn-row"><button class="btn ghost" data-act="close">كمّل</button>
+      <button class="btn" data-act="quit-ok">خروج</button></div>`);
+  },
+  'quit-ok'(){ closeSheet(); stopTimer(); persistActive(); const el = $('#player'); if(el) el.remove(); P = null; render(); toast('الجلسة محفوظة'); },
+  'summary-done'(){ const el = $('#player'); if(el) el.remove(); VIEW = 'today'; render(); }
+};
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if(!el) return;
+  const fn = ACT[el.dataset.act];
+  if(fn){ e.preventDefault(); fn(el); }
+});
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ closeSheet(); }
+});
+
+function boot(){
+  const splash = document.createElement('div');
+  splash.className = 'splash';
+  splash.innerHTML = `<div style="text-align:center"><img src="${LOGO}" alt="KILO"><p>KILO v0.0.1</p></div>`;
+  document.body.appendChild(splash);
+  render();
+  setTimeout(() => { splash.style.transition = 'opacity .3s'; splash.style.opacity = '0'; setTimeout(()=>splash.remove(), 320); }, 900);
+  if(S.active && S.onboarding) setTimeout(()=>{
+    openSheet(`<h3>عندك جلسة مكمّلة</h3><p>سيبنا الجلسة في نصها. تحب تكمّلها؟</p>
+      <div class="btn-row"><button class="btn ghost" data-act="close">بعدين</button>
+      <button class="btn" data-act="resume">كمّل</button></div>`);
+    ACT.resume = () => { closeSheet(); resumeSession(); };
+  }, 1300);
+}
+boot();
+
+</script>
+</body>
+</html>
