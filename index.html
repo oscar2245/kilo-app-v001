@@ -1034,7 +1034,7 @@ function viewLevelSheet(id){
     <button class="btn ghost" data-act="close">تمام</button>`);
 }
 
-function monthName(){
+function monthNameNow(){
   return ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][new Date().getMonth()];
 }
 function viewStreak(){
@@ -1089,7 +1089,7 @@ function viewStreak(){
             <div class="tiny muted">يوم ورا يوم</div>
           </div>
         </div>
-        <div class="tiny" style="margin-top:12px;color:var(--g);font-family:var(--kf)">${monthName()} ${ar(parseD(today()).getFullYear())}</div>
+        <div class="tiny" style="margin-top:12px;color:var(--g);font-family:var(--kf)">${monthNameNow()} ${ar(parseD(today()).getFullYear())}</div>
         <div class="tiny muted" style="margin-top:2px">KILO v0.0.1</div>
       </div>
       <p class="tiny muted" style="margin-top:10px">الكارت فيه الستريك والشهر والأفاتار بس — مفيش صور جسم ولا أرقام وزن.</p>
