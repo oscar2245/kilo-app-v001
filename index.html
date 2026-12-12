@@ -777,7 +777,7 @@ function topbar(){
   return `<div class="topbar">
     <img class="lg" src="${LOGO}" alt="KILO">
     <div class="sp"></div>
-    <span class="pill"><span class="dot"></span><b class="num">${ar(S.coins)}</b> كوين</span>
+    <button class="pill" data-act="go" data-view="coins" aria-label="الكوينز"><span class="dot"></span><b class="num">${ar(S.coins)}</b> كوين</button>
   </div>`;
 }
 function tabs(active){
@@ -939,6 +939,15 @@ function totalStats(){
   const kcal = S.history.reduce((a,h)=>a+h.kcal,0);
   return { sessions, mins: Math.round(secs/60), kcal };
 }
+function monthKcal(){
+  const m = today().slice(0,7);
+  return S.history.filter(h => (h.date||'').startsWith(m)).reduce((a,h)=>a+(h.kcal||0),0);
+}
+function weightDelta(){
+  if(S.weights.length < 2) return 0;
+  const a = S.weights[S.weights.length-2].kg, b = S.weights[S.weights.length-1].kg;
+  return Math.round((b-a)*10)/10;
+}
 function levelDot(l){
   const done = levelDone(l.id);
   const isCur = S.stage === l.id;
@@ -975,10 +984,23 @@ function viewProgress(){
     </div>
 
     <div class="card">
+      <div class="row between"><span class="label">الشهر ده</span>
+        <span class="tiny muted">${ar(monthKcal())} كالوري</span></div>
+      <div class="row between" style="margin-top:10px">
+        <div><div class="tiny muted">آخر وزن</div>
+          <div class="small num">${S.weights.length?ar(S.weights[S.weights.length-1].kg)+' كجم':'—'}</div></div>
+        <div style="text-align:left"><div class="tiny muted">التغيير</div>
+          <div class="small num" style="color:${weightDelta()<0?'var(--green)':'var(--m)'}">${S.weights.length>1?((weightDelta()>0?'+':'')+ar(weightDelta())+' كجم'):'—'}</div></div>
+      </div>
+      ${sparkline(S.weights.slice(-8).map(w=>w.kg))}
+      <button class="btn sm ghost" style="margin-top:10px" data-act="weigh">سجّل وزنك</button>
+    </div>
+
+    <div class="card">
       <div class="row between"><span class="label">المستويات</span>
-        <span class="tiny muted">F1 · F2 مجاني</span></div>
+        <button class="tiny" style="color:var(--m)" data-act="go" data-view="levels">القايمة الكاملة ›</button></div>
       <div class="dots">${LEVELS.map(levelDot).join('')}</div>
-      <p class="tiny muted" style="margin-top:12px">المستويات L1–L10 مقفولة في v0.0.1 — الدفع هيتضاف بعدين.</p>
+      <p class="tiny muted" style="margin-top:12px">F1 وF2 مجانيين. L1–L10 مقفولين في v0.0.1 — الدفع هيتضاف بعدين.</p>
     </div>
 
     <div class="card">
@@ -1012,6 +1034,9 @@ function viewLevelSheet(id){
     <button class="btn ghost" data-act="close">تمام</button>`);
 }
 
+function monthName(){
+  return ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][new Date().getMonth()];
+}
 function viewStreak(){
   const now = new Date();
   const y = now.getFullYear(), m = now.getMonth();
@@ -1052,6 +1077,22 @@ function viewStreak(){
     <div class="card">
       <div class="row between"><div><div class="small">تجميد يوم</div><div class="tiny muted">يحمي الستريك لو فاتك يوم · ٣٠٠ كوين · ٢ في الشهر</div></div>
         <button class="btn sm ghost" data-act="buy-freeze">${ar(300)}</button></div>
+    </div>
+
+    <div class="card">
+      <div class="label" style="margin-bottom:10px">كارت الستريك</div>
+      <div style="background:linear-gradient(160deg,#1a0d0f,#101216);border:1px solid var(--l);border-radius:16px;padding:18px;text-align:center">
+        <div class="row" style="justify-content:center;gap:10px">
+          <div class="avatar-stage" style="width:52px;height:62px;margin:0">${avatarSVG()}</div>
+          <div style="text-align:right">
+            <div class="num" style="font:800 30px var(--kf);line-height:1">${ar(S.streak)}</div>
+            <div class="tiny muted">يوم ورا يوم</div>
+          </div>
+        </div>
+        <div class="tiny" style="margin-top:12px;color:var(--g);font-family:var(--kf)">${monthName()} ${ar(parseD(today()).getFullYear())}</div>
+        <div class="tiny muted" style="margin-top:2px">KILO v0.0.1</div>
+      </div>
+      <p class="tiny muted" style="margin-top:10px">الكارت فيه الستريك والشهر والأفاتار بس — مفيش صور جسم ولا أرقام وزن.</p>
     </div>
   </div>
   ${tabs('progress')}`;
@@ -1107,16 +1148,196 @@ function viewMe(){
     </div>
 
     <div class="card">
-      <div class="li"><div class="grow"><div class="small">الستريك</div><div class="tiny muted">${ar(S.streak)} يوم</div></div>
+      <div class="li"><div class="grow"><div class="small">الكوينز</div><div class="tiny muted">${ar(S.coins)} كوين · كسب وصرف</div></div>
+        <button class="btn sm ghost" data-act="go" data-view="coins">افتح</button></div>
+      <div class="li"><div class="grow"><div class="small">الستريك</div><div class="tiny muted">${ar(S.streak)} يوم · أفضل ${ar(S.bestStreak||0)}</div></div>
         <button class="btn sm ghost" data-act="go" data-view="streak">افتح</button></div>
+      <div class="li"><div class="grow"><div class="small">المستويات</div><div class="tiny muted">F1 · F2 مجاني · L1–L10 مدفوع</div></div>
+        <button class="btn sm ghost" data-act="go" data-view="levels">افتح</button></div>
+      <div class="li"><div class="grow"><div class="small">الإعدادات</div><div class="tiny muted">صوت، تذكير، فلتر أمان، خصوصية</div></div>
+        <button class="btn sm ghost" data-act="go" data-view="settings">افتح</button></div>
       <div class="li"><div class="grow"><div class="small">عن كيلو</div><div class="tiny muted">KILO v0.0.1 — نسخة تجريبية</div></div></div>
-      <div class="li"><div class="grow"><div class="small">الباقة الكاملة</div><div class="tiny muted">١٠ مستويات · الدفع هيتضاف بعدين</div></div>
-        <button class="btn sm ghost" data-act="locked-pay">اعرف أكتر</button></div>
     </div>
 
     <div class="card">
-      <button class="btn ghost" data-act="reset">مسح البيانات والبدء من جديد</button>
-      <p class="tiny muted center" style="margin-top:10px">كل حاجة محفوظة على المتصفح بس. مفيش سيرفر ولا حساب.</p>
+      <p class="tiny muted center">كل حاجة محفوظة على المتصفح بس. مفيش سيرفر ولا حساب ولا بيانات شخصية.</p>
+    </div>
+  </div>
+  ${tabs('me')}`;
+}
+
+
+/* KILO v0.0.1 — levels, coins, settings */
+const REASON = {
+  session:'جلسة', quality:'جودة', water:'مية', weigh_in:'وزن',
+  streak_7:'ستريك ٧ أيام', streak_30:'ستريك ٣٠ يوم', shop:'شراء من المتجر', freeze:'تجميد ستريك'
+};
+
+function sparkline(values, w=280, h=56){
+  if(!values.length) return '<p class="tiny muted">لسه مفيش قياسات. سجّل وزنك مرة في الأسبوع.</p>';
+  const min = Math.min(...values), max = Math.max(...values);
+  const span = Math.max(0.6, max - min);
+  const pts = values.map((v,i) => {
+    const x = values.length === 1 ? w/2 : (i / (values.length-1)) * (w-16) + 8;
+    const y = h - 8 - ((v - min) / span) * (h - 16);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block;margin:8px auto 0">
+    <polyline points="${pts}" fill="none" stroke="#E61623" stroke-width="2" stroke-linecap="round"/>
+    ${values.map((v,i)=>{
+      const x = values.length === 1 ? w/2 : (i/(values.length-1))*(w-16)+8;
+      const y = h - 8 - ((v-min)/span)*(h-16);
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="#E8B84B"/>`;
+    }).join('')}</svg>`;
+}
+
+function levelCard(l){
+  const done = levelDone(l.id);
+  const isCur = S.stage === l.id;
+  const passed = S.passed[l.id] || done >= 4;
+  const status = !l.free ? '<span class="badge r">مدفوع</span>'
+    : passed ? '<span class="badge g">خلصته</span>'
+    : isCur ? '<span class="badge y">دلوقتي</span>' : '<span class="badge">مفتوح</span>';
+  return `<div class="li" style="align-items:flex-start">
+    <div class="grow">
+      <div class="row between"><div class="small" style="font-family:var(--kf)">${l.id} — ${esc(l.ar)}</div>${status}</div>
+      <div class="tiny muted" style="margin-top:2px">${ar(l.ex.length)} تمارين · ٤ جلسات${l.free?' · مجاني':' · ' + ar(l.perWeek||3) + ' أيام في الأسبوع'}</div>
+      <div class="wrap" style="margin-top:6px">${l.ex.slice(0,4).map(x=>`<span class="badge">${esc((EXMAP[x]||{}).ar||x)}</span>`).join('')}${l.ex.length>4?`<span class="badge">+${ar(l.ex.length-4)}</span>`:''}</div>
+    </div>
+    <button class="btn sm ${l.free && isCur ? '' : 'ghost'}" data-act="${l.free && isCur ? 'start' : 'level'}" data-id="${l.id}" style="margin-inline-start:8px">
+      ${l.free && isCur ? 'ابدأ' : (l.free ? 'افتح' : '🔒 افتح')}</button>
+  </div>`;
+}
+
+function viewLevels(){
+  const free = LEVELS.filter(l => l.free);
+  const paid = LEVELS.filter(l => !l.free);
+  const paidPassed = S.passed.F2;
+  return `${topbar()}
+  <div class="screen">
+    <div class="row between" style="margin-bottom:6px">
+      <h2 style="font-size:20px">المستويات</h2>
+      <button class="tiny" style="color:var(--m)" data-act="go" data-view="progress">‹ رجوع</button>
+    </div>
+    <p class="small muted" style="margin-bottom:12px">F1 وF2 مجانيين وكاملين. L1–L10 مدفوعين، والدفع هيتضاف بعدين.</p>
+
+    <div class="card">
+      <div class="row between"><span class="label">المجاني</span><span class="tiny muted">${ar(free.length)} مستويات</span></div>
+      ${free.map(levelCard).join('')}
+    </div>
+
+    <div class="card">
+      <div class="row between"><span class="label">المدفوع</span><span class="tiny muted">${ar(paid.length)} مستويات · قفل تجريبي</span></div>
+      ${paid.map(levelCard).join('')}
+      <p class="tiny muted" style="margin-top:10px">${paidPassed ? 'خلصت F2 — الباقة الكاملة هي اللي بعدها.' : 'أول ما تخلص F2، الباقة الكاملة بتظهر.'}</p>
+    </div>
+  </div>
+  ${tabs('progress')}`;
+}
+
+function viewCoins(){
+  const d = dayRec();
+  const todayCoins = d.coins || 0;
+  const month = monthTotal();
+  const ledger = S.ledger.slice(-12).reverse();
+  const rows = [
+    ['جلسة أول واحدة في اليوم', COINS.session],
+    ['أي جلسة زيادة (مرة في اليوم)', COINS.extra_session],
+    ['جودة: ٩٠٪+ وكل المجموعات كاملة', COINS.quality],
+    ['كوباية مية (٨ في اليوم)', COINS.water_cup],
+    ['تسجيل وزن (كل ٧ أيام)', COINS.weigh_in],
+    ['ستريك ٧ أيام', COINS.streak_7],
+    ['ستريك ٣٠ يوم', COINS.streak_30]
+  ];
+  return `${topbar()}
+  <div class="screen">
+    <div class="row between" style="margin-bottom:12px">
+      <h2 style="font-size:20px">الكوينز</h2>
+      <button class="tiny" style="color:var(--m)" data-act="go" data-view="today">‹ رجوع</button>
+    </div>
+
+    <div class="card center">
+      <div class="big num" style="font:800 40px var(--kf); color:var(--g)">${ar(S.coins)}</div>
+      <p class="small muted">كوين في رصيدك</p>
+      <div class="stats" style="margin-top:14px;grid-template-columns:1fr 1fr">
+        <div class="stat"><div class="v num">${ar(todayCoins)}/${ar(CAPS.dailyActivity)}</div><div class="kk">النهاردة</div></div>
+        <div class="stat"><div class="v num">${ar(month)}/${ar(CAPS.monthlyTotal)}</div><div class="kk">الشهر ده</div></div>
+      </div>
+      <p class="tiny muted" style="margin-top:10px">السقف اليومي ${ar(CAPS.dailyActivity)} كوين، والشهري ${ar(CAPS.monthlyTotal)}.</p>
+    </div>
+
+    <div class="card">
+      <div class="label" style="margin-bottom:8px">إزاي تكسب</div>
+      ${rows.map(([k,v])=>`<div class="row between" style="padding:6px 0">
+        <span class="small">${esc(k)}</span><span class="small num" style="color:var(--g)">+${ar(v)}</span></div>`).join('')}
+    </div>
+
+    <div class="card">
+      <div class="row between" style="margin-bottom:4px"><span class="label">اصرف</span>
+        <span class="tiny muted">${ar(S.inv.length)} حاجة عندك</span></div>
+      ${SHOP.map(i=>{
+        const has = (S.inv||[]).includes(i.id);
+        const eq = S.equipped.outfit === i.id;
+        return `<div class="li"><div class="grow">
+          <div class="small">${esc(i.ar)}</div><div class="tiny muted">${esc(i.cat)} · ${ar(i.price)} كوين</div></div>
+          ${has ? `<button class="btn sm ${eq?'line':'ghost'}" data-act="${i.id==='freeze'?'noop':'equip'}" data-id="${i.id}">${i.id==='freeze'?'مستخدم':'شغّله'}</button>`
+                : `<button class="btn sm ghost" data-act="${i.id==='freeze'?'buy-freeze':'buy'}" data-id="${i.id}">${ar(i.price)}</button>`}
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="card">
+      <div class="label" style="margin-bottom:6px">آخر الحركة</div>
+      ${ledger.length ? ledger.map(e=>`<div class="li">
+        <div class="grow"><div class="small">${esc(REASON[e.reason]||e.reason)}</div>
+          <div class="tiny muted">${esc(e.date)}</div></div>
+        <span class="small num" style="color:${e.delta>0?'var(--green)':'var(--m)'}">${e.delta>0?'+':''}${ar(e.delta)}</span>
+      </div>`).join('') : '<p class="small muted">لسه مفيش حركة. ابدأ جلسة النهاردة.</p>'}
+    </div>
+  </div>
+  ${tabs('today')}`;
+}
+
+function viewSettings(){
+  const p = S.profile;
+  const goalName = (GOALS.find(g=>g[0]===p.goal)||GOALS[3])[1];
+  const levelName = (LEVELS_ONB.find(l=>l[0]===p.level)||LEVELS_ONB[0])[1];
+  return `${topbar()}
+  <div class="screen">
+    <div class="row between" style="margin-bottom:12px">
+      <h2 style="font-size:20px">الإعدادات</h2>
+      <button class="tiny" style="color:var(--m)" data-act="go" data-view="me">‹ رجوع</button>
+    </div>
+
+    <div class="card">
+      <div class="row"><div class="avatar-stage" style="width:56px;height:66px">${avatarSVG()}</div>
+        <div class="grow"><div class="small">${esc(p.name || 'صاحب كيلو')}</div>
+        <div class="tiny muted">${esc(goalName)} · ${esc(levelName)} · ${ar((p.days||[]).length)} أيام</div></div>
+        <button class="btn sm ghost" data-act="edit-days">الأيام</button></div>
+    </div>
+
+    <div class="card">
+      <div class="label" style="margin-bottom:4px">الجلسة والصوت</div>
+      <div class="li"><div class="grow"><div class="small">الصوت</div><div class="tiny muted">تنبيه في آخر ٣ ثواني</div></div>
+        <button class="sw2 ${S.settings.sounds?'on':''}" data-act="toggle" data-k="sounds" aria-label="الصوت"></button></div>
+      <div class="li"><div class="grow"><div class="small">تذكير يومي</div><div class="tiny muted">رسالة واحدة في اليوم · محتاج تطبيق الموبايل</div></div>
+        <button class="sw2 ${S.settings.remind?'on':''}" data-act="toggle" data-k="remind" aria-label="تذكير"></button></div>
+      <div class="li"><div class="grow"><div class="small">فلتر الأمان</div><div class="tiny muted">شيل أي تمرين فيه نط</div></div>
+        <button class="sw2 ${S.settings.noJump?'on':''}" data-act="toggle" data-k="noJump" aria-label="فلتر"></button></div>
+    </div>
+
+    <div class="card">
+      <div class="label" style="margin-bottom:4px">الحساب والباقة</div>
+      <div class="li"><div class="grow"><div class="small">الباقة</div><div class="tiny muted">F1 وF2 مجانيين · الباقة الكاملة هتتضاف بعدين</div></div>
+        <button class="btn sm ghost" data-act="locked-pay">اعرف أكتر</button></div>
+      <div class="li"><div class="grow"><div class="small">الخصوصية</div><div class="tiny muted">مفيش حساب ولا سيرفر — كل حاجة على جهازك</div></div>
+        <button class="btn sm ghost" data-act="privacy">افتح</button></div>
+      <div class="li"><div class="grow"><div class="small">عن كيلو</div><div class="tiny muted">KILO v0.0.1 — نسخة تجريبية</div></div></div>
+    </div>
+
+    <div class="card">
+      <button class="btn ghost" data-act="reset">حذف البيانات والبدء من جديد</button>
+      <p class="tiny muted center" style="margin-top:10px">حذف البيانات بيشيل تقدمك وكوينزك من المتصفح. الخطوة دي مش بترجع.</p>
     </div>
   </div>
   ${tabs('me')}`;
@@ -1451,6 +1672,9 @@ function render(){
   else if(VIEW === 'avatar') app.innerHTML = viewAvatar();
   else if(VIEW === 'me') app.innerHTML = viewMe();
   else if(VIEW === 'streak') app.innerHTML = viewStreak();
+  else if(VIEW === 'levels') app.innerHTML = viewLevels();
+  else if(VIEW === 'coins') app.innerHTML = viewCoins();
+  else if(VIEW === 'settings') app.innerHTML = viewSettings();
   else app.innerHTML = viewToday();
 }
 
@@ -1519,6 +1743,12 @@ const ACT = {
       <button class="btn ghost" data-act="close">تمام</button>`);
   },
   close(){ closeSheet(); },
+  noop(){ toast('ده اتدفع خلاص'); },
+  privacy(){
+    openSheet(`<h3>الخصوصية</h3>
+      <p>مفيش حساب ولا إيميل ولا سيرفر. كل حاجة (تقدمك، كوينزك، وزنك) محفوظة في متصفحك بس، وتقدر تمسحها في أي وقت من الإعدادات.</p>
+      <button class="btn ghost" data-act="close">تمام</button>`);
+  },
   'buy-freeze'(){
     const m = today().slice(0,7);
     const used = (S.freezeLog||[]).filter(f => f.month === m).length + (S.freezesBoughtMonth === m ? 1 : 0);
